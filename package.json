@@ -4,6 +4,13 @@
   "type": "module",
   "private": true,
   "packageManager": "pnpm@12.28.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.15.0",
+      "onFail": "download"
+    }
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -53,7 +60,7 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwind-csstree": "0.4.3",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^7.0.2"
   },
   "intent": {
     "skills": [

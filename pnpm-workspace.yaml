@@ -1,5 +1,13 @@
 packages: []
 
+overrides:
+  "eslint-config-next@16.4.6>typescript:peer": "-"
+
+packageExtensions:
+  eslint-config-next@16.4.6:
+    dependencies:
+      typescript: "5.9.3"
+
 allowBuilds:
   sharp: true
   unrs-resolver: true

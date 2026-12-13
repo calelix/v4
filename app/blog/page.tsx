@@ -2,10 +2,9 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { ParentLink } from "@/components/parent-link"
+import { formatBlogPublicationDate, selectRecentBlogPosts } from "@/lib/blog-post-list"
 import { getBlogCategories } from "@/lib/blog-posts"
-import { blogSlugPath } from "@/lib/blog-slug"
-
-const publicationDate = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "UTC" })
+import { blogCategoryHref, blogPostHref } from "@/lib/blog-slug"
 
 export const metadata: Metadata = {
   title: "서재 | JGPARK",
@@ -14,10 +13,7 @@ export const metadata: Metadata = {
 
 export default async function BlogPage() {
   const categories = await getBlogCategories()
-  const recentPosts = categories
-    .flatMap((category) => category.posts.filter((post) => post.showOnHome).map((post) => ({ ...post, category })))
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, 3)
+  const recentPosts = selectRecentBlogPosts(categories)
 
   return (
     <div className="min-h-svh px-5 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-16 xl:px-16 xl:py-22">
@@ -37,7 +33,7 @@ export default async function BlogPage() {
                 {recentPosts.map((post) => (
                   <li key={`${post.category.slug}/${post.slug}`} className="border-b border-border">
                     <Link
-                      href={`/blog/${post.category.slug}/${encodeURIComponent(blogSlugPath(post.slug))}`}
+                      href={blogPostHref(post.category.slug, post.slug)}
                       className="group grid min-h-11 min-w-0 gap-1 rounded-sm py-3 text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                     >
                       <span className="font-emphasis text-base font-semibold wrap-anywhere break-keep underline decoration-foreground/25 decoration-1 underline-offset-[2.5px] transition-[text-decoration-color] duration-[240ms] group-hover:decoration-foreground/60 group-focus-visible:decoration-foreground/60 motion-reduce:transition-none">
@@ -45,7 +41,7 @@ export default async function BlogPage() {
                       </span>
                       <span className="flex flex-wrap gap-x-3 text-xs text-muted-foreground">
                         <span>{post.category.name}</span>
-                        <time dateTime={post.publishedAt}>{publicationDate.format(new Date(post.publishedAt))}</time>
+                        <time dateTime={post.publishedAt}>{formatBlogPublicationDate(post.publishedAt)}</time>
                       </span>
                     </Link>
                   </li>
@@ -62,7 +58,7 @@ export default async function BlogPage() {
                     className="scroll-mt-6 font-emphasis text-lg leading-[1.375rem] font-semibold"
                   >
                     <Link
-                      href={`/blog/${category.slug}`}
+                      href={blogCategoryHref(category.slug)}
                       className="inline-flex min-h-8 min-w-11 items-start rounded-sm underline decoration-foreground/25 decoration-1 underline-offset-[2.5px] transition-[text-decoration-color] duration-[240ms] hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none pointer-coarse:min-h-11"
                     >
                       {category.name}

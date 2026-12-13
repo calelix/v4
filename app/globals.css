@@ -2,64 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "./styles/vendor/typeset.css";
-
-.typeset-docs {
-  --typeset-font-body: var(--font-sans);
-  --typeset-font-heading: var(--font-sans);
-  --typeset-font-mono: var(--font-source-code-pro), var(--font-sans), monospace;
-  --typeset-size: 14px;
-  --typeset-leading: 1.75;
-  --typeset-flow: 1.25em;
-}
-
-.typeset-docs pre {
-  @apply rounded-sm border-0 text-foreground;
-
-  --code-brand-accent: color-mix(in oklab, var(--color-brand) 42%, var(--foreground));
-
-  background-color: color-mix(in oklab, var(--foreground, black) 6%, var(--background, white));
-  padding: 1rem;
-  font-size: 0.875rem;
-  line-height: 1.7;
-}
-
-@media (min-width: 1000px) {
-  .typeset-docs pre {
-    padding: 1.25rem;
-  }
-}
-
-.typeset-docs img {
-  @apply rounded-sm;
-}
-
-.typeset-docs blockquote {
-  @apply font-emphasis font-semibold text-foreground italic;
-}
-
-.typeset-docs blockquote > p:first-of-type::before,
-.typeset-docs blockquote > p:last-of-type::after {
-  content: '"';
-}
-
-.dark .typeset-docs pre {
-  --code-brand-accent: color-mix(in oklab, var(--color-brand) 65%, #fff);
-
-  background-color: #161616;
-  color: #fff;
-}
-
-.typeset-docs pre .syntax-token {
-  color: var(--shiki-light, inherit);
-}
-
-.dark .typeset-docs pre .syntax-token {
-  color: var(--shiki-dark, inherit);
-}
-
-.typeset-docs pre:focus-visible {
-  @apply outline-2 outline-offset-2 outline-ring;
-}
+@import "./styles/typeset.css";
+@import "./styles/post.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -204,43 +148,5 @@
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
-  }
-}
-
-.post-toc-rail {
-  display: none;
-}
-
-@media (min-width: 88rem) and (hover: hover) and (pointer: fine) {
-  .post-toc-rail {
-    @apply pointer-events-none absolute inset-y-0 left-full ml-12 block w-48 2xl:ml-16;
-  }
-
-  .post-toc-rail-nav {
-    @apply pointer-events-auto sticky top-8 flex max-h-[calc(100svh-4rem)] flex-col;
-  }
-
-  .post-toc-title {
-    @apply shrink-0 border-b border-border pb-2 font-emphasis text-sm leading-normal font-semibold text-foreground;
-  }
-
-  .post-toc-list {
-    @apply min-h-0 overflow-y-auto pt-3;
-  }
-
-  .post-toc-list > li + li {
-    @apply mt-2;
-  }
-
-  .post-toc-list ol {
-    @apply pl-4;
-  }
-
-  .post-toc-list a {
-    @apply block min-h-6 rounded-sm pr-1 text-xs leading-relaxed wrap-anywhere text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground;
-  }
-
-  .post-toc-list a[aria-current="location"] {
-    @apply underline decoration-1 underline-offset-4;
   }
 }

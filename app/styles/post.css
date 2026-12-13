@@ -1,0 +1,37 @@
+.post-toc-rail {
+  display: none;
+}
+
+@media (min-width: 88rem) and (hover: hover) and (pointer: fine) {
+  .post-toc-rail {
+    @apply pointer-events-none absolute inset-y-0 left-full ml-12 block w-48 2xl:ml-16;
+  }
+
+  .post-toc-rail-nav {
+    @apply pointer-events-auto sticky top-8 flex max-h-[calc(100svh-4rem)] flex-col;
+  }
+
+  .post-toc-title {
+    @apply shrink-0 border-b border-border pb-2 font-emphasis text-sm leading-normal font-semibold text-foreground;
+  }
+
+  .post-toc-list {
+    @apply min-h-0 overflow-y-auto pt-3;
+  }
+
+  .post-toc-list > li + li {
+    @apply mt-2;
+  }
+
+  .post-toc-list ol {
+    @apply pl-4;
+  }
+
+  .post-toc-list a {
+    @apply block min-h-6 rounded-sm pr-1 text-xs leading-relaxed wrap-anywhere text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground;
+  }
+
+  .post-toc-list a[aria-current="location"] {
+    @apply underline decoration-1 underline-offset-4;
+  }
+}

@@ -3,11 +3,10 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { ParentLink } from "@/components/parent-link"
-import { blogCategories, getBlogCategories } from "@/lib/blog-posts"
-import { blogSlugPath } from "@/lib/blog-slug"
+import { formatBlogPublicationDate } from "@/lib/blog-post-list"
+import { blogCategories, getBlogCategory } from "@/lib/blog-posts"
+import { blogPostHref } from "@/lib/blog-slug"
 import { cn } from "@/lib/utils"
-
-const publicationDate = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "UTC" })
 
 type BlogCategoryPageProps = { params: Promise<{ category: string }> }
 
@@ -24,9 +23,11 @@ export async function generateMetadata({ params }: BlogCategoryPageProps): Promi
 
 export default async function BlogCategoryPage({ params }: BlogCategoryPageProps) {
   const { category } = await params
-  const entry = (await getBlogCategories()).find(({ slug }) => slug === category)
+  const entry = await getBlogCategory(category)
 
-  if (!entry) notFound()
+  if (!entry) {
+    notFound()
+  }
 
   return (
     <div className="min-h-svh px-5 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-16 xl:px-16 xl:py-22">
@@ -52,7 +53,7 @@ export default async function BlogCategoryPage({ params }: BlogCategoryPageProps
                       {index + 1}
                     </span>
                     <Link
-                      href={`/blog/${entry.slug}/${encodeURIComponent(blogSlugPath(post.slug))}`}
+                      href={blogPostHref(entry.slug, post.slug)}
                       aria-describedby={post.description ? `${id}-description ${id}-date` : `${id}-date`}
                       className={cn(
                         "col-start-2 inline-flex w-fit max-w-full min-w-11 items-end rounded-sm font-emphasis text-base font-semibold wrap-anywhere break-keep text-foreground underline decoration-foreground/25 decoration-1 underline-offset-[2.5px] transition-[text-decoration-color] duration-[240ms] hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none",
@@ -76,7 +77,7 @@ export default async function BlogCategoryPage({ params }: BlogCategoryPageProps
                       dateTime={post.publishedAt}
                       className="col-start-2 text-xs whitespace-nowrap text-muted-foreground"
                     >
-                      {publicationDate.format(new Date(post.publishedAt))}
+                      {formatBlogPublicationDate(post.publishedAt)}
                     </time>
                   </li>
                 )
