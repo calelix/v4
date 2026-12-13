@@ -80,7 +80,7 @@ export default function Page() {
             )}
           >
             <Image
-              className="h-auto w-full mask-radial-from-82% mask-radial-farthest-side mask-radial-at-top grayscale-25"
+              className="h-auto w-full mask-x-from-75% mask-b-from-80% grayscale-25"
               src="/JGPARK.png"
               alt="JGPARK의 프로필 사진"
               width={1254}
