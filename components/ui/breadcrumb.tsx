@@ -5,7 +5,9 @@ import { cn } from "cn"
 import type { ComponentProps } from "react"
 
 function Breadcrumb({ className, ...props }: ComponentProps<"nav">) {
-  return <nav aria-label="breadcrumb" data-slot="breadcrumb" className={cn(className)} {...props} />
+  return (
+    <nav aria-label="breadcrumb" data-slot="breadcrumb" className={cn(className)} {...props} />
+  )
 }
 
 function BreadcrumbList({ className, ...props }: ComponentProps<"ol">) {
@@ -19,7 +21,9 @@ function BreadcrumbList({ className, ...props }: ComponentProps<"ol">) {
 }
 
 function BreadcrumbItem({ className, ...props }: ComponentProps<"li">) {
-  return <li data-slot="breadcrumb-item" className={cn("inline-flex items-center gap-1", className)} {...props} />
+  return (
+    <li data-slot="breadcrumb-item" className={cn("inline-flex items-center gap-1", className)} {...props} />
+  )
 }
 
 function BreadcrumbLink({ className, render, ...props }: useRender.ComponentProps<"a">) {

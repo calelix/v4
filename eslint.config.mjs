@@ -4,10 +4,24 @@ import nextTs from "eslint-config-next/typescript";
 import stylistic from "@stylistic/eslint-plugin";
 import css from "@eslint/css";
 import { tailwind4 } from "tailwind-csstree";
+import jsxReturnParens from "./eslint/jsx-return-parens.mjs";
+import switchCaseBraces from "./eslint/switch-case-braces.mjs";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    files: ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
+    plugins: {
+      local: {
+        rules: {
+          "jsx-return-parens": jsxReturnParens,
+          "switch-case-braces": switchCaseBraces,
+        },
+      },
+    },
+    rules: { curly: ["error", "all"], "local/jsx-return-parens": "error", "local/switch-case-braces": "error" },
+  },
   {
     files: ["**/*.css"],
     plugins: { css },

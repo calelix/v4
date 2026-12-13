@@ -21,7 +21,9 @@ function EmptyHeader({ className, ...props }: ComponentProps<"div">) {
 }
 
 function EmptyTitle({ className, ...props }: ComponentProps<"div">) {
-  return <div data-slot="empty-title" className={cn("cn-font-heading text-sm font-medium", className)} {...props} />
+  return (
+    <div data-slot="empty-title" className={cn("cn-font-heading text-sm font-medium", className)} {...props} />
+  )
 }
 
 export { Empty, EmptyHeader, EmptyTitle }

@@ -32,8 +32,12 @@ function literalExpression(node: MdxExpression) {
 }
 
 function headingText(node: MdxNode): string {
-  if (node.type === "text") return node.value ?? ""
-  if (node.type === "mdxTextExpression") return literalExpression(node) ?? ""
+  if (node.type === "text") {
+    return node.value ?? ""
+  }
+  if (node.type === "mdxTextExpression") {
+    return literalExpression(node) ?? ""
+  }
   return (node.children ?? []).map(headingText).join("")
 }
 
@@ -44,7 +48,9 @@ function jsxAttribute(node: MdxNode, name: string) {
 function staticId(node: MdxNode) {
   const attribute = jsxAttribute(node, "id")
   const value = node.properties?.id ?? attribute?.value
-  if (typeof value === "string") return value
+  if (typeof value === "string") {
+    return value
+  }
   const expression = attribute?.value
   return expression && typeof expression === "object" ? literalExpression(expression) : undefined
 }
@@ -55,31 +61,43 @@ function setAttribute(node: MdxNode, name: "id" | "tabIndex", value: string | nu
     properties[name] = value
   } else {
     const attribute = jsxAttribute(node, name)
-    if (attribute) attribute.value = String(value)
-    else (node.attributes ??= []).push({ type: "mdxJsxAttribute", name, value: String(value) })
+    if (attribute) {
+      attribute.value = String(value)
+    } else {
+      ;(node.attributes ??= []).push({ type: "mdxJsxAttribute", name, value: String(value) })
+    }
   }
 }
 
 export default function rehypeBlogOutline(contentDirectory: string) {
   return (tree: RehypeRoot & MdxNode, file: DefineParameters[1]) => {
     const [category, filename, ...rest] = relative(contentDirectory, file.path).split(sep)
-    if (!category || category === ".." || !filename?.endsWith(".mdx") || rest.length) return
+    if (!category || category === ".." || !filename?.endsWith(".mdx") || rest.length) {
+      return
+    }
 
     const headings = []
     const reservedIds = new Set(["blog-post-content"])
     const usedIds = new Set(reservedIds)
     for (const node of descendants(tree)) {
       const id = staticId(node)
-      if (id) reservedIds.add(id)
+      if (id) {
+        reservedIds.add(id)
+      }
       const tag = node.type === "element" ? node.tagName : node.name
-      if (tag === "h2" || tag === "h3") headings.push({ node, tag, id })
-      else if (id) usedIds.add(id)
+      if (tag === "h2" || tag === "h3") {
+        headings.push({ node, tag, id })
+      } else if (id) {
+        usedIds.add(id)
+      }
     }
 
     const outline: BlogChapter[] = []
     let chapter: BlogChapter | undefined
     for (const { node, tag, id } of headings) {
-      if (tag === "h2") chapter = undefined
+      if (tag === "h2") {
+        chapter = undefined
+      }
       const explicitId = jsxAttribute(node, "id")?.value
       if (id === undefined && typeof explicitId === "object" && explicitId?.type === "mdxJsxAttributeValueExpression") {
         continue
@@ -94,13 +112,19 @@ export default function rehypeBlogOutline(contentDirectory: string) {
       const base = id || `section-${slug || "heading"}`
       let anchor = base
       if (!id || usedIds.has(id)) {
-        for (let suffix = 2; reservedIds.has(anchor) || usedIds.has(anchor); suffix++) anchor = `${base}-${suffix}`
+        for (let suffix = 2; reservedIds.has(anchor) || usedIds.has(anchor); suffix++) {
+          anchor = `${base}-${suffix}`
+        }
       }
       usedIds.add(anchor)
       setAttribute(node, "id", anchor)
-      if (node.properties?.tabIndex === undefined && !jsxAttribute(node, "tabIndex")) setAttribute(node, "tabIndex", -1)
+      if (node.properties?.tabIndex === undefined && !jsxAttribute(node, "tabIndex")) {
+        setAttribute(node, "tabIndex", -1)
+      }
 
-      if (!title) continue
+      if (!title) {
+        continue
+      }
       const heading = { id: anchor, title }
       if (tag === "h2") {
         chapter = { ...heading, sections: [] }

@@ -4,13 +4,17 @@ import { bundledLanguages, codeToTokens, type BundledLanguage } from "shiki/bund
 
 export async function MdxPre({ children, ...props }: ComponentProps<"pre">) {
   if (!isValidElement<ComponentProps<"code">>(children) || children.type !== "code") {
-    return <pre {...props}>{children}</pre>
+    return (
+      <pre {...props}>{children}</pre>
+    )
   }
 
   const { children: source, className, ...codeProps } = children.props
   const language = className?.match(/(?:^|\s)language-([^\s]+)/)?.[1]?.toLowerCase()
   if (typeof source !== "string" || !language || !Object.hasOwn(bundledLanguages, language)) {
-    return <pre {...props}>{children}</pre>
+    return (
+      <pre {...props}>{children}</pre>
+    )
   }
 
   const { tokens } = await codeToTokens(source, {
