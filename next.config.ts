@@ -5,6 +5,13 @@ import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
   pageExtensions: ["tsx", "ts", "jsx", "js", "mdx"],
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+      },
+    },
+  },
 }
 
 export default createMDX({
