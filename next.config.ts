@@ -1,9 +1,10 @@
 import { resolve } from "node:path"
 
-import createMDX from "@next/mdx"
 import type { NextConfig } from "next"
+import createMDX from "@next/mdx"
 
 const nextConfig: NextConfig = {
+  reactCompiler: true,
   pageExtensions: ["tsx", "ts", "jsx", "js", "mdx"],
   turbopack: {
     rules: {
