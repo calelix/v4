@@ -4,23 +4,31 @@ import nextTs from "eslint-config-next/typescript";
 import stylistic from "@stylistic/eslint-plugin";
 import css from "@eslint/css";
 import { tailwind4 } from "tailwind-csstree";
-import jsxReturnParens from "./eslint/jsx-return-parens.mjs";
-import switchCaseBraces from "./eslint/switch-case-braces.mjs";
+import local from "./eslint/index.mjs";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
     files: ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
-    plugins: {
-      local: {
-        rules: {
-          "jsx-return-parens": jsxReturnParens,
-          "switch-case-braces": switchCaseBraces,
-        },
-      },
-    },
+    plugins: { local },
     rules: { curly: ["error", "all"], "local/jsx-return-parens": "error", "local/switch-case-braces": "error" },
+  },
+  {
+    files: ["app/**/*.tsx", "components/**/*.tsx", "mdx-components.tsx"],
+    rules: {
+      "local/component-function-declaration": "error",
+      "local/component-local-arrow-function": "error",
+      "local/component-props-interface": "error",
+      "local/component-props-placement": "error",
+      "local/no-inline-event-handlers": "error",
+      "local/no-nested-components": "error",
+      "local/no-nested-props-destructuring": "error",
+      "local/react-import-first": "error",
+      "local/react-import-group-spacing": "error",
+      "local/type-import-first": "error",
+      "@typescript-eslint/no-empty-object-type": ["error", { allowInterfaces: "with-single-extends" }],
+    },
   },
   {
     files: ["**/*.css"],

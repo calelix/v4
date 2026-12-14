@@ -1,7 +1,10 @@
-import { cn } from "cn"
 import type { ComponentProps } from "react"
 
-function Empty({ className, ...props }: ComponentProps<"div">) {
+import { cn } from "cn"
+
+interface EmptyProps extends ComponentProps<"div"> {}
+
+function Empty({ className, ...props }: EmptyProps) {
   return (
     <div
       data-slot="empty"
@@ -14,13 +17,17 @@ function Empty({ className, ...props }: ComponentProps<"div">) {
   )
 }
 
-function EmptyHeader({ className, ...props }: ComponentProps<"div">) {
+interface EmptyHeaderProps extends ComponentProps<"div"> {}
+
+function EmptyHeader({ className, ...props }: EmptyHeaderProps) {
   return (
     <div data-slot="empty-header" className={cn("flex max-w-sm flex-col items-center gap-2", className)} {...props} />
   )
 }
 
-function EmptyTitle({ className, ...props }: ComponentProps<"div">) {
+interface EmptyTitleProps extends ComponentProps<"div"> {}
+
+function EmptyTitle({ className, ...props }: EmptyTitleProps) {
   return (
     <div data-slot="empty-title" className={cn("cn-font-heading text-sm font-medium", className)} {...props} />
   )

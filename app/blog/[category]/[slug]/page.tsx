@@ -1,14 +1,13 @@
+import { cache } from "react"
+
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { cache } from "react"
 
 import { ParentLink } from "@/components/parent-link"
 import { PostTableOfContents } from "@/components/post-table-of-contents"
 import { formatBlogPublicationDate } from "@/lib/blog-post-list"
 import { getBlogCategories, getBlogCategory, getBlogPost } from "@/lib/blog-posts"
 import { blogCategoryHref, blogSlugPath, matchesBlogSlug } from "@/lib/blog-slug"
-
-type BlogPostPageProps = { params: Promise<{ category: string; slug: string }> }
 
 const getPublishedPost = cache(async (category: string, slug: string) => {
   const entry = await getBlogCategory(category)
@@ -45,6 +44,10 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       section: entry.name,
     },
   }
+}
+
+interface BlogPostPageProps {
+  params: Promise<{ category: string; slug: string }>
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {

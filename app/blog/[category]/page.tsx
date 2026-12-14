@@ -8,8 +8,6 @@ import { blogCategories, getBlogCategory } from "@/lib/blog-posts"
 import { blogPostHref } from "@/lib/blog-slug"
 import { cn } from "@/lib/utils"
 
-type BlogCategoryPageProps = { params: Promise<{ category: string }> }
-
 export function generateStaticParams() {
   return blogCategories.map(({ slug }) => ({ category: slug }))
 }
@@ -19,6 +17,10 @@ export async function generateMetadata({ params }: BlogCategoryPageProps): Promi
   const entry = blogCategories.find(({ slug }) => slug === category)
 
   return entry ? { title: `${entry.name} | JGPARK`, description: entry.description } : {}
+}
+
+interface BlogCategoryPageProps {
+  params: Promise<{ category: string }>
 }
 
 export default async function BlogCategoryPage({ params }: BlogCategoryPageProps) {

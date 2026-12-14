@@ -1,8 +1,10 @@
-import { Fragment, isValidElement, type ComponentProps, type CSSProperties } from "react"
+import { type ComponentProps, type CSSProperties, Fragment, isValidElement } from "react"
 
-import { bundledLanguages, codeToTokens, type BundledLanguage } from "shiki/bundle/web"
+import { type BundledLanguage, bundledLanguages, codeToTokens } from "shiki/bundle/web"
 
-export async function MdxPre({ children, ...props }: ComponentProps<"pre">) {
+interface MdxPreProps extends ComponentProps<"pre"> {}
+
+export async function MdxPre({ children, ...props }: MdxPreProps) {
   if (!isValidElement<ComponentProps<"code">>(children) || children.type !== "code") {
     return (
       <pre {...props}>{children}</pre>

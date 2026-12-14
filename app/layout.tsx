@@ -38,11 +38,11 @@ const sourceCodePro = Source_Code_Pro({
   adjustFontFallback: false,
 })
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+interface RootLayoutProps {
+  readonly children: React.ReactNode
+}
+
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="ko"

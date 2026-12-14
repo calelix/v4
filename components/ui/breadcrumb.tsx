@@ -1,16 +1,21 @@
+import type { ComponentProps } from "react"
+
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { RiArrowRightSLine } from "@remixicon/react"
 import { cn } from "cn"
-import type { ComponentProps } from "react"
 
-function Breadcrumb({ className, ...props }: ComponentProps<"nav">) {
+interface BreadcrumbProps extends ComponentProps<"nav"> {}
+
+function Breadcrumb({ className, ...props }: BreadcrumbProps) {
   return (
     <nav aria-label="breadcrumb" data-slot="breadcrumb" className={cn(className)} {...props} />
   )
 }
 
-function BreadcrumbList({ className, ...props }: ComponentProps<"ol">) {
+interface BreadcrumbListProps extends ComponentProps<"ol"> {}
+
+function BreadcrumbList({ className, ...props }: BreadcrumbListProps) {
   return (
     <ol
       data-slot="breadcrumb-list"
@@ -20,13 +25,17 @@ function BreadcrumbList({ className, ...props }: ComponentProps<"ol">) {
   )
 }
 
-function BreadcrumbItem({ className, ...props }: ComponentProps<"li">) {
+interface BreadcrumbItemProps extends ComponentProps<"li"> {}
+
+function BreadcrumbItem({ className, ...props }: BreadcrumbItemProps) {
   return (
     <li data-slot="breadcrumb-item" className={cn("inline-flex items-center gap-1", className)} {...props} />
   )
 }
 
-function BreadcrumbLink({ className, render, ...props }: useRender.ComponentProps<"a">) {
+interface BreadcrumbLinkProps extends useRender.ComponentProps<"a"> {}
+
+function BreadcrumbLink({ className, render, ...props }: BreadcrumbLinkProps) {
   return useRender({
     defaultTagName: "a",
     props: mergeProps<"a">({ className: cn("transition-colors hover:text-foreground", className) }, props),
@@ -35,7 +44,9 @@ function BreadcrumbLink({ className, render, ...props }: useRender.ComponentProp
   })
 }
 
-function BreadcrumbPage({ className, ...props }: ComponentProps<"span">) {
+interface BreadcrumbPageProps extends ComponentProps<"span"> {}
+
+function BreadcrumbPage({ className, ...props }: BreadcrumbPageProps) {
   return (
     <span
       data-slot="breadcrumb-page"
@@ -48,7 +59,9 @@ function BreadcrumbPage({ className, ...props }: ComponentProps<"span">) {
   )
 }
 
-function BreadcrumbSeparator({ children, className, ...props }: ComponentProps<"li">) {
+interface BreadcrumbSeparatorProps extends ComponentProps<"li"> {}
+
+function BreadcrumbSeparator({ children, className, ...props }: BreadcrumbSeparatorProps) {
   return (
     <li
       data-slot="breadcrumb-separator"
