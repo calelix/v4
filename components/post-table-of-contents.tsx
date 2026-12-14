@@ -1,317 +1,111 @@
 "use client"
 
-import { useEffect, useRef, useState, type RefObject } from "react"
+import { type FocusEvent, useMemo } from "react"
+
+import { AnchorProvider, useActiveAnchor } from "fumadocs-core/toc"
 
 import type { BlogChapter } from "@/lib/blog-posts"
 
-type ViewportPosition = { scrollY: number; maxScroll: number }
-type PostTableOfContentsProps = { articleId: string; chapters: BlogChapter[] }
-
 const tableOfContentsLabel = "On This Page"
-const scrollTolerance = 1
 
-export function PostTableOfContents({ articleId, chapters }: PostTableOfContentsProps) {
+interface PostTableOfContentsProps {
+  articleId: string
+  chapters: BlogChapter[]
+}
+
+export function PostTableOfContents({ chapters }: PostTableOfContentsProps) {
+  const toc = useMemo(() => createTableOfContents(chapters), [chapters])
   if (!chapters.length) {
     return null
   }
+
   return (
-    <PostTableOfContentsNav articleId={articleId} chapters={chapters} />
+    <AnchorProvider toc={toc} single>
+      <div className="pointer-events-none absolute inset-y-0 left-full ml-16 hidden w-48 2xl:[@media(hover:hover)_and_(pointer:fine)]:block">
+        <nav
+          aria-label={tableOfContentsLabel}
+          className="pointer-events-auto sticky top-8 flex max-h-[calc(100svh-4rem)] flex-col"
+        >
+          <p className="shrink-0 border-b border-border pb-2 font-emphasis text-sm leading-normal font-semibold text-foreground">
+            {tableOfContentsLabel}
+          </p>
+          <TableOfContentsList chapters={chapters} />
+        </nav>
+      </div>
+    </AnchorProvider>
   )
 }
 
-function PostTableOfContentsNav({ articleId, chapters }: PostTableOfContentsProps) {
-  const { activeId, navRef } = useActivePostSection(articleId, chapters)
-  const { listRef, activeRef } = useRevealActiveSection(activeId, chapters)
+interface TableOfContentsListProps {
+  chapters: BlogChapter[]
+}
+
+function TableOfContentsList({ chapters }: TableOfContentsListProps) {
+  const activeId = useActiveAnchor()
+
+  const handleListBlur = (event: FocusEvent<HTMLOListElement>) => {
+    const focusRemainsInList = event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)
+    if (focusRemainsInList) {
+      return
+    }
+    revealActiveSection(event.currentTarget.querySelector('a[aria-current="location"]'), true)
+  }
 
   return (
-    <div className="post-toc-rail">
-      <nav ref={navRef} aria-label={tableOfContentsLabel} className="post-toc-rail-nav">
-        <p className="post-toc-title">{tableOfContentsLabel}</p>
-        <ol ref={listRef} className="post-toc-list">
-          {chapters.map((chapter) => (
-            <li key={chapter.id}>
-              <TableOfContentsLink heading={chapter} activeId={activeId} activeRef={activeRef} />
-              {chapter.sections.length > 0 && (
-                <ol>
-                  {chapter.sections.map((section) => (
-                    <li key={section.id}>
-                      <TableOfContentsLink heading={section} activeId={activeId} activeRef={activeRef} />
-                    </li>
-                  ))}
-                </ol>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav>
-    </div>
+    <ol data-toc-list className="min-h-0 overflow-y-auto pt-3" onBlur={handleListBlur}>
+      {chapters.map((chapter) => (
+        <li key={chapter.id} className="not-first:mt-2">
+          <TableOfContentsLink heading={chapter} activeId={activeId} />
+          {chapter.sections.length > 0 && (
+            <ol className="pl-4">
+              {chapter.sections.map((section) => (
+                <li key={section.id}>
+                  <TableOfContentsLink heading={section} activeId={activeId} />
+                </li>
+              ))}
+            </ol>
+          )}
+        </li>
+      ))}
+    </ol>
   )
 }
 
-function TableOfContentsLink({
-  heading: { id, title },
-  activeId,
-  activeRef,
-}: {
+interface TableOfContentsLinkProps {
   heading: Pick<BlogChapter, "id" | "title">
-  activeId?: string
-  activeRef: RefObject<HTMLAnchorElement | null>
-}) {
-  const active = id === activeId
+  activeId: string | undefined
+}
+
+function TableOfContentsLink({ heading, activeId }: TableOfContentsLinkProps) {
+  const active = activeId === heading.id
   return (
     <a
-      ref={active ? activeRef : undefined}
-      className="py-0.5"
-      href={`#${encodeURIComponent(id)}`}
+      ref={active ? revealActiveSection : undefined}
+      className="block min-h-6 rounded-sm py-0.5 pr-1 text-xs leading-relaxed wrap-anywhere text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground aria-[current=location]:underline aria-[current=location]:decoration-1 aria-[current=location]:underline-offset-4"
+      href={`#${encodeURIComponent(heading.id)}`}
       aria-current={active ? "location" : undefined}
     >
-      {title}
+      {heading.title}
     </a>
   )
 }
 
-function useActivePostSection(articleId: string, chapters: BlogChapter[]) {
-  const [activeId, setActiveId] = useState<string | undefined>(chapters[0]?.id)
-  const navRef = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    const article = document.getElementById(articleId)
-    const nav = navRef.current
-    if (!article || !nav) {
-      return
-    }
-
-    let unsubscribe: (() => void) | undefined
-    const visibilityObserver = new ResizeObserver(() => {
-      const visible = nav.getClientRects().length > 0
-      if (visible && !unsubscribe) {
-        unsubscribe = subscribeToPostSections(article, nav, chapters, setActiveId)
-      } else if (!visible && unsubscribe) {
-        unsubscribe()
-        unsubscribe = undefined
-      }
-    })
-    visibilityObserver.observe(nav)
-
-    return () => {
-      visibilityObserver.disconnect()
-      unsubscribe?.()
-    }
-  }, [articleId, chapters])
-
-  return { activeId, navRef }
+function createTableOfContents(chapters: BlogChapter[]) {
+  return chapters.flatMap((chapter) => [
+    { title: chapter.title, url: `#${chapter.id}`, depth: 2 },
+    ...chapter.sections.map((section) => ({ title: section.title, url: `#${section.id}`, depth: 3 })),
+  ])
 }
 
-function useRevealActiveSection(activeId: string | undefined, chapters: BlogChapter[]) {
-  const listRef = useRef<HTMLOListElement>(null)
-  const activeRef = useRef<HTMLAnchorElement>(null)
-
-  useEffect(() => {
-    revealActiveSection(listRef.current, activeRef.current)
-  }, [activeId, chapters])
-
-  useEffect(() => {
-    const list = listRef.current
-    if (!list) {
-      return
-    }
-
-    const revealActive = () => revealActiveSection(list, activeRef.current)
-    let pendingFocusFrameId: number | null = null
-    const revealAfterFocusLeaves = () => {
-      pendingFocusFrameId = null
-      if (!list.contains(document.activeElement)) {
-        revealActive()
-      }
-    }
-
-    const handleFocusOut = (event: FocusEvent) => {
-      if (event.relatedTarget instanceof Node && list.contains(event.relatedTarget)) {
-        return
-      }
-      if (pendingFocusFrameId !== null) {
-        cancelAnimationFrame(pendingFocusFrameId)
-      }
-      pendingFocusFrameId = requestAnimationFrame(revealAfterFocusLeaves)
-    }
-
-    list.addEventListener("focusout", handleFocusOut)
-    const resizeObserver = new ResizeObserver(revealActive)
-    resizeObserver.observe(list)
-
-    return () => {
-      if (pendingFocusFrameId !== null) {
-        cancelAnimationFrame(pendingFocusFrameId)
-      }
-      list.removeEventListener("focusout", handleFocusOut)
-      resizeObserver.disconnect()
-    }
-  }, [])
-
-  return { listRef, activeRef }
-}
-
-function subscribeToPostSections(
-  article: HTMLElement,
-  nav: HTMLElement,
-  chapters: BlogChapter[],
-  setActiveId: (id: string | undefined) => void
-) {
-  let anchoredId: string | undefined
-  const sectionIdsFromEnd = chapters
-    .flatMap((chapter) => [chapter.id, ...chapter.sections.map(({ id }) => id)])
-    .reverse()
-  const listenerController = new AbortController()
-  const { signal } = listenerController
-  let pendingFrameId: number | null = null
-
-  const updateActiveSection = () => {
-    pendingFrameId = null
-    const viewport = {
-      scrollY: window.scrollY,
-      maxScroll: Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
-    }
-    if (anchoredId && isAtAnchor(article, anchoredId, viewport)) {
-      setActiveId(anchoredId)
-      return
-    }
-    anchoredId = undefined
-    setActiveId(findActiveSection(article, sectionIdsFromEnd, viewport))
-  }
-
-  const scheduleUpdate = () => {
-    if (signal.aborted || pendingFrameId !== null) {
-      return
-    }
-    pendingFrameId = requestAnimationFrame(updateActiveSection)
-  }
-
-  const onAnchorChange = (id: string) => {
-    anchoredId = sectionIdsFromEnd.includes(id) ? id : undefined
-    scheduleUpdate()
-  }
-
-  subscribeToAnchorChanges(nav, signal, onAnchorChange)
-  window.addEventListener("scroll", scheduleUpdate, { passive: true, signal })
-  window.addEventListener("resize", scheduleUpdate, { signal })
-  const stopObserving = observeArticleLayout(article, scheduleUpdate)
-  onAnchorChange(decodeSectionId(window.location.hash))
-
-  return () => {
-    listenerController.abort()
-    stopObserving()
-    if (pendingFrameId !== null) {
-      cancelAnimationFrame(pendingFrameId)
-    }
-  }
-}
-
-function subscribeToAnchorChanges(nav: HTMLElement, signal: AbortSignal, onAnchor: (id: string) => void) {
-  const readFragment = () => {
-    onAnchor(decodeSectionId(window.location.hash))
-  }
-
-  nav.addEventListener(
-    "click",
-    (event) => {
-      const modified = event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
-      if (event.defaultPrevented || event.button || modified) {
-        return
-      }
-      const link = event.target instanceof Element ? event.target.closest("a[href^='#']") : null
-      if (!(link instanceof HTMLAnchorElement)) {
-        return
-      }
-      onAnchor(decodeSectionId(link.hash))
-    },
-    { signal }
-  )
-  window.addEventListener("hashchange", readFragment, { signal })
-  window.addEventListener("pageshow", readFragment, { signal })
-}
-
-function observeArticleLayout(article: HTMLElement, scheduleUpdate: () => void) {
-  const resizeObserver = new ResizeObserver(scheduleUpdate)
-  resizeObserver.observe(article)
-  for (const child of article.children) {
-    resizeObserver.observe(child)
-  }
-
-  const mutationObserver = new MutationObserver((records) => {
-    for (const { type, target, addedNodes, removedNodes } of records) {
-      if (type !== "childList" || target !== article) {
-        continue
-      }
-      for (const node of removedNodes) {
-        if (node instanceof Element) {
-          resizeObserver.unobserve(node)
-        }
-      }
-      for (const node of addedNodes) {
-        if (node instanceof Element && node.parentElement === article) {
-          resizeObserver.observe(node)
-        }
-      }
-    }
-    scheduleUpdate()
-  })
-  mutationObserver.observe(article, { subtree: true, childList: true, attributes: true, characterData: true })
-  article.addEventListener("load", scheduleUpdate, true)
-
-  return () => {
-    article.removeEventListener("load", scheduleUpdate, true)
-    mutationObserver.disconnect()
-    resizeObserver.disconnect()
-  }
-}
-
-function isAtAnchor(article: HTMLElement, id: string, { scrollY, maxScroll }: ViewportPosition) {
-  const targetScrollY = getSectionScrollY(article, id, scrollY)
-  if (targetScrollY === undefined) {
-    return false
-  }
-  const clampedScrollY = Math.max(0, Math.min(targetScrollY, maxScroll))
-  return Math.abs(scrollY - clampedScrollY) <= scrollTolerance
-}
-
-function findActiveSection(
-  article: HTMLElement,
-  sectionIdsFromEnd: string[],
-  { scrollY, maxScroll }: ViewportPosition
-) {
-  const atEnd = maxScroll > scrollTolerance && scrollY >= maxScroll - scrollTolerance
-  let fallbackSectionId: string | undefined
-  for (const id of sectionIdsFromEnd) {
-    const targetScrollY = getSectionScrollY(article, id, scrollY)
-    if (targetScrollY === undefined) {
-      continue
-    }
-    fallbackSectionId = id
-    const passedSection = targetScrollY <= scrollY + scrollTolerance
-    if (atEnd || passedSection) {
-      return id
-    }
-  }
-  return fallbackSectionId
-}
-
-function getSectionScrollY(article: HTMLElement, id: string, scrollY: number) {
-  const element = document.getElementById(id)
-  if (!element || !article.contains(element)) {
-    return undefined
-  }
-  return scrollY + element.getBoundingClientRect().top - (parseFloat(getComputedStyle(element).scrollMarginTop) || 0)
-}
-
-function revealActiveSection(list: HTMLOListElement | null, active: HTMLAnchorElement | null) {
-  if (!list || !active) {
+function revealActiveSection(active: HTMLAnchorElement | null, focusLeaving = false) {
+  const list = active?.closest<HTMLOListElement>("[data-toc-list]")
+  if (!active || !list) {
     return
   }
-  const focusIsElsewhereInList = list.contains(document.activeElement) && document.activeElement !== active
-  if (focusIsElsewhereInList) {
-    return
-  }
-  if (list.clientHeight === 0 || list.clientHeight >= list.scrollHeight) {
+
+  const focusedElement = document.activeElement
+  const focusIsElsewhereInList = list.contains(focusedElement) && focusedElement !== active
+  if (!focusLeaving && focusIsElsewhereInList) {
     return
   }
 
@@ -321,14 +115,5 @@ function revealActiveSection(list: HTMLOListElement | null, active: HTMLAnchorEl
     list.scrollTop += item.top - viewport.top
   } else if (item.bottom > viewport.bottom) {
     list.scrollTop += item.bottom - viewport.bottom
-  }
-}
-
-function decodeSectionId(hash: string) {
-  const fragment = hash.slice(1)
-  try {
-    return decodeURIComponent(fragment)
-  } catch {
-    return fragment
   }
 }

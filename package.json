@@ -31,6 +31,7 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "estree-util-value-to-estree": "^3.5.0",
+    "fumadocs-core": "16.20.4",
     "gray-matter": "^4.0.3",
     "motion": "^15.0.1",
     "next": "16.4.6",

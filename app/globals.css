@@ -3,7 +3,6 @@
 @import "shadcn/tailwind.css";
 @import "./styles/vendor/typeset.css";
 @import "./styles/typeset.css";
-@import "./styles/post.css";
 
 @custom-variant dark (&:is(.dark *));
 
