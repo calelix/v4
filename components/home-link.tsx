@@ -14,7 +14,8 @@ export function HomeLink({ children = "집으로", className, ...props }: HomeLi
       href="/"
       className={cn(
         buttonVariants({ variant: "secondary", size: "lg" }),
-        "rounded-md font-emphasis text-sm font-semibold",
+        "rounded-md font-emphasis text-sm font-semibold dark:bg-primary dark:text-primary-foreground dark:hover:bg-accent-foreground",
+        "dark:transition-colors dark:duration-150 dark:focus-visible:outline-offset-2 dark:motion-reduce:transition-none",
         className
       )}
     >

@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none">
+  <style>
+    #accent { stroke: #D7AE76; }
+
+    @media (prefers-color-scheme: light) {
+      #accent { stroke: #0F625E; }
+    }
+  </style>
   <path d="M3.5 4.5H12.5M3.5 7.5H7.5" stroke="#FAFAFA" stroke-width="1.5" stroke-linecap="round"/>
   <path d="M7.75 9.65C8.05 10.8 8.75 11.5 10.25 11.5" stroke="#C5C5B7" stroke-width="1.35" stroke-linecap="round"/>
-  <path d="M12.25 11.5H13" stroke="#808000" stroke-width="1.75" stroke-linecap="round"/>
+  <path id="accent" d="M12.25 11.5H13" stroke-width="1.75" stroke-linecap="round"/>
 </svg>

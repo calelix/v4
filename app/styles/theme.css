@@ -1,0 +1,90 @@
+:root {
+  @supports (scrollbar-color: auto) {
+    scrollbar-color: var(--input, currentColor) var(--sidebar, transparent);
+  }
+}
+
+:root:not(.dark) body {
+  background-image:
+    radial-gradient(ellipse 40rem 22rem at 50% 5rem, oklch(1 0 0) 12%, oklch(0.974 0.007 225) 37%, transparent 76%),
+    linear-gradient(
+      90deg,
+      oklch(0.9 0.02 225),
+      transparent max(14%, calc(50% - 35rem)),
+      transparent min(86%, calc(50% + 35rem)),
+      oklch(0.9 0.02 225)
+    );
+
+  @media (max-width: 47.999rem) {
+    background-image: radial-gradient(
+      ellipse 90% 18rem at 50% 3rem,
+      oklch(1 0 0) 10%,
+      oklch(0.974 0.007 225) 27%,
+      transparent 62%
+    );
+  }
+}
+
+.dark body {
+  background-image:
+    radial-gradient(
+      ellipse 34rem 19rem at 50% 5rem,
+      color-mix(in srgb, var(--brand, transparent) 4%, transparent),
+      transparent
+    ),
+    linear-gradient(
+      90deg,
+      var(--sidebar, transparent),
+      transparent max(14%, calc(50% - 35rem)),
+      transparent min(86%, calc(50% + 35rem)),
+      var(--sidebar, transparent)
+    );
+
+  @media (max-width: 47.999rem) {
+    background-image: radial-gradient(
+      ellipse 85% 17rem at 50% 3rem,
+      color-mix(in srgb, var(--brand, transparent) 3%, transparent),
+      transparent
+    );
+  }
+}
+
+.dark :is(h1, h2, h3, h4) {
+  @apply text-secondary-foreground;
+}
+
+.dark :is(h1, h2, h3, h4):not(:where(.typeset-docs *)) {
+  font-weight: 600;
+}
+
+a.underline {
+  @apply text-brand;
+
+  text-decoration-color: color-mix(in srgb, var(--brand, currentColor) 50%, transparent);
+
+  .dark & {
+    @apply text-sidebar-foreground;
+  }
+
+  &:is(:hover, :focus-visible) {
+    @apply text-accent-foreground;
+
+    text-decoration-color: currentColor;
+  }
+
+  &:focus-visible {
+    @apply outline-ring;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @apply duration-200;
+
+    transition-property: color, text-decoration-color;
+    transition-timing-function: ease;
+    transition-delay: 0s;
+  }
+}
+
+.dark :where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring, currentColor);
+}

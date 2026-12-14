@@ -8,11 +8,10 @@
 }
 
 .typeset-docs pre {
-  @apply rounded-sm border-0 text-foreground;
+  @apply rounded-sm border-0 bg-muted text-foreground;
 
-  --code-brand-accent: color-mix(in oklab, var(--color-brand) 42%, var(--foreground));
+  --code-brand-accent: var(--brand);
 
-  background-color: color-mix(in oklab, var(--foreground, black) 6%, var(--background, white));
   padding: 1rem;
   font-size: 0.875rem;
   line-height: 1.7;
@@ -38,10 +37,7 @@
 }
 
 .dark .typeset-docs pre {
-  --code-brand-accent: color-mix(in oklab, var(--color-brand) 65%, #fff);
-
-  background-color: #161616;
-  color: #fff;
+  @apply bg-card;
 }
 
 .typeset-docs pre .syntax-token {
@@ -54,4 +50,39 @@
 
 .typeset-docs pre:focus-visible {
   @apply outline-2 outline-offset-2 outline-ring;
+}
+
+.typeset-docs
+  :where(a):not(
+    :where(.not-typeset, [data-not-typeset], .not-typeset *, [data-not-typeset] *, [data-slot], [data-slot] *)
+  ) {
+  @apply text-brand;
+
+  text-decoration-color: currentColor;
+
+  &:hover {
+    @apply text-accent-foreground;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @apply duration-200;
+
+    transition-property: color;
+    transition-timing-function: ease;
+    transition-delay: 0s;
+  }
+}
+
+.dark .typeset-docs blockquote {
+  @apply text-secondary-foreground;
+
+  border-inline-start-color: oklch(0.681846 0.081595 72.6604);
+}
+
+.typeset-docs :where(mark) {
+  @apply bg-(--selection-background);
+}
+
+a[aria-current="location"] {
+  @apply text-brand;
 }

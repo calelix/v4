@@ -1,4 +1,5 @@
 app/styles/vendor/**/*.css
+components/ui/**
 /.agents/
 dist/
 node_modules/

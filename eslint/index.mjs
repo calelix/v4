@@ -10,6 +10,12 @@ import reactImportFirst from "./rules/react-import-first.mjs"
 import reactImportGroupSpacing from "./rules/react-import-group-spacing.mjs"
 import switchCaseBraces from "./rules/switch-case-braces.mjs"
 import typeImportFirst from "./rules/type-import-first.mjs"
+import tailwindDuration from "./rules/tailwind-duration.mjs"
+import tailwindFontSize from "./rules/tailwind-font-size.mjs"
+import tailwindBreakpoint from "./rules/tailwind-breakpoint.mjs"
+import tailwindColor from "./rules/tailwind-color.mjs"
+import tailwindRadius from "./rules/tailwind-radius.mjs"
+import tailwindArbitraryValue from "./rules/tailwind-arbitrary-value.mjs"
 
 const local = {
   rules: {
@@ -25,6 +31,12 @@ const local = {
     "react-import-group-spacing": reactImportGroupSpacing,
     "switch-case-braces": switchCaseBraces,
     "type-import-first": typeImportFirst,
+    "tailwind-duration": tailwindDuration,
+    "tailwind-font-size": tailwindFontSize,
+    "tailwind-breakpoint": tailwindBreakpoint,
+    "tailwind-color": tailwindColor,
+    "tailwind-radius": tailwindRadius,
+    "tailwind-arbitrary-value": tailwindArbitraryValue,
   },
 }
 

@@ -50,7 +50,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       className={cn("antialiased", astaSans.variable, grandifloraOne.variable, sourceCodePro.variable, "font-sans")}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider disableTransitionOnChange={false}>{children}</ThemeProvider>
       </body>
     </html>
   )

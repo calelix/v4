@@ -27,6 +27,12 @@ const eslintConfig = defineConfig([
       "local/react-import-first": "error",
       "local/react-import-group-spacing": "error",
       "local/type-import-first": "error",
+      "local/tailwind-duration": "error",
+      "local/tailwind-font-size": "error",
+      "local/tailwind-breakpoint": "error",
+      "local/tailwind-color": "error",
+      "local/tailwind-radius": "error",
+      "local/tailwind-arbitrary-value": "error",
       "@typescript-eslint/no-empty-object-type": ["error", { allowInterfaces: "with-single-extends" }],
     },
   },
@@ -55,6 +61,7 @@ const eslintConfig = defineConfig([
   // Override default ignores of eslint-config-next.
   globalIgnores([
     "app/styles/vendor/**/*.css",
+    "components/ui/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",

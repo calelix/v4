@@ -34,14 +34,16 @@ export default async function BlogPage() {
                   <li key={`${post.category.slug}/${post.slug}`} className="border-b border-border">
                     <Link
                       href={blogPostHref(post.category.slug, post.slug)}
-                      className="group grid min-h-11 min-w-0 gap-1 rounded-sm py-3 text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                      className="grid min-h-11 min-w-0 gap-1 rounded-sm py-3 text-foreground underline decoration-foreground/25 decoration-1 underline-offset-2 transition-colors duration-200 hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none"
                     >
-                      <span className="font-emphasis text-base font-semibold wrap-anywhere break-keep underline decoration-foreground/25 decoration-1 underline-offset-[2.5px] transition-[text-decoration-color] duration-[240ms] group-hover:decoration-foreground/60 group-focus-visible:decoration-foreground/60 motion-reduce:transition-none">
+                      <span className="font-emphasis text-base font-semibold wrap-anywhere break-keep">
                         {post.title}
                       </span>
-                      <span className="flex flex-wrap gap-x-3 text-xs text-muted-foreground">
-                        <span>{post.category.name}</span>
-                        <time dateTime={post.publishedAt}>{formatBlogPublicationDate(post.publishedAt)}</time>
+                      <span className="text-xs text-muted-foreground">
+                        <span className="inline-flex flex-wrap gap-x-3">
+                          <span>{post.category.name}</span>
+                          <time dateTime={post.publishedAt}>{formatBlogPublicationDate(post.publishedAt)}</time>
+                        </span>
                       </span>
                     </Link>
                   </li>
@@ -55,11 +57,11 @@ export default async function BlogPage() {
                 <div className="grid gap-0.5 wrap-anywhere break-keep">
                   <h2
                     id={`category-${category.slug}`}
-                    className="scroll-mt-6 font-emphasis text-lg leading-[1.375rem] font-semibold"
+                    className="scroll-mt-6 font-emphasis text-lg leading-5.5 font-semibold"
                   >
                     <Link
                       href={blogCategoryHref(category.slug)}
-                      className="inline-flex min-h-8 min-w-11 items-start rounded-sm underline decoration-foreground/25 decoration-1 underline-offset-[2.5px] transition-[text-decoration-color] duration-[240ms] hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none pointer-coarse:min-h-11"
+                      className="inline-flex min-h-8 min-w-11 items-start rounded-sm underline decoration-foreground/25 decoration-1 underline-offset-2 transition-colors duration-200 hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none pointer-coarse:min-h-11"
                     >
                       {category.name}
                     </Link>
