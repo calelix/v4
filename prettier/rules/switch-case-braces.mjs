@@ -1,45 +1,16 @@
-export function applyCurly(node, options) {
-  switch (node.type) {
-    case "IfStatement": {
-      node.consequent = withBraces(node.consequent, options)
-      if (node.alternate && node.alternate.type !== "IfStatement") {
-        node.alternate = withBraces(node.alternate, options)
-      }
-      break
-    }
-    case "ForStatement":
-    case "ForInStatement":
-    case "ForOfStatement":
-    case "WhileStatement":
-    case "DoWhileStatement": {
-      node.body = withBraces(node.body, options)
-      break
-    }
-    case "SwitchStatement": {
-      for (const branch of node.cases) {
-        if (canWrapCase(branch, node.cases, options.getVisitorKeys)) {
-          const { consequent } = branch
-          moveCaseLabelComments(branch, options)
-          branch.consequent = [createBlock(consequent, options)]
-        }
-      }
-      break
+import { createBlock } from "../utils/block.mjs"
+
+export function applySwitchCaseBraces(node, options) {
+  if (node.type !== "SwitchStatement") {
+    return
+  }
+  for (const branch of node.cases) {
+    if (canWrapCase(branch, node.cases, options.getVisitorKeys)) {
+      const { consequent } = branch
+      moveCaseLabelComments(branch, options)
+      branch.consequent = [createBlock(consequent, options)]
     }
   }
-}
-
-function withBraces(statement, { locStart, locEnd }) {
-  if (statement.type === "BlockStatement") {
-    return statement
-  }
-
-  return createBlock([statement], { locStart, locEnd })
-}
-
-function createBlock(statements, { locStart, locEnd }) {
-  const start = locStart(statements[0])
-  const end = locEnd(statements[statements.length - 1])
-  return { type: "BlockStatement", body: statements, start, end, range: [start, end] }
 }
 
 function canWrapCase(branch, cases, getVisitorKeys) {
