@@ -3,6 +3,7 @@ import { cache } from "react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+import { BlogComments } from "@/components/blog-comments"
 import { ParentLink } from "@/components/parent-link"
 import { PostTableOfContents } from "@/components/post-table-of-contents"
 import { formatBlogPublicationDate } from "@/lib/blog-post-list"
@@ -78,6 +79,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <article id="blog-post-content" className="typeset typeset-docs [&_h2]:scroll-mt-20 [&_h3]:scroll-mt-20">
             <Post />
           </article>
+          <BlogComments key={`comments/${entry.slug}/${post.slug}`} />
         </div>
       </div>
     </main>
