@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: "0 9 * * *"
+      timezone: Asia/Seoul
+    assignees:
+      - calelix
+    cooldown:
+      exclude:
+        - typescript
+    allow:
+      - dependency-name: typescript
+    ignore:
+      - dependency-name: typescript
+        versions:
+          - ">=7.1.1-rc <7.1.1"
