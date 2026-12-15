@@ -18,6 +18,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "lint": "eslint",
+    "test": "vitest",
+    "test:run": "vitest run",
     "format": "prettier --write \"**/*.{ts,tsx,css}\"",
     "format:check": "pnpm lint && prettier --check \"**/*.{ts,tsx,css}\"",
     "typecheck": "tsc --noEmit"
@@ -57,20 +59,25 @@
     "@tailwindcss/turbopack": "^4.3.5",
     "@tailwindcss/vite": "4.3.5",
     "@tanstack/intent": "0.5.7",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/mdx": "^2.0.14",
-    "@types/node": "^20",
+    "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.1",
     "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "jsdom": "^31.3.0",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "storybook": "11.0.5",
     "tailwind-csstree": "0.4.3",
     "tailwindcss": "^4",
     "typescript": "7.1.1-rc",
-    "vite": "8.4.2"
+    "vite": "8.4.2",
+    "vitest": "^5.1.2"
   },
   "intent": {
     "skills": [
