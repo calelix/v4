@@ -2,7 +2,6 @@ import type { ComponentProps } from "react"
 
 import Link from "next/link"
 
-import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 interface HomeLinkProps extends Omit<ComponentProps<typeof Link>, "href"> {}
@@ -13,9 +12,7 @@ export function HomeLink({ children = "집으로", className, ...props }: HomeLi
       {...props}
       href="/"
       className={cn(
-        buttonVariants({ variant: "secondary", size: "lg" }),
-        "rounded-md font-emphasis text-sm font-semibold dark:bg-primary dark:text-primary-foreground dark:hover:bg-accent-foreground",
-        "dark:transition-colors dark:duration-150 dark:focus-visible:outline-offset-2 dark:motion-reduce:transition-none",
+        "inline-flex min-h-8 items-start rounded-sm font-emphasis text-sm font-semibold whitespace-nowrap text-foreground underline decoration-foreground/25 decoration-1 underline-offset-2 transition-colors duration-200 hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none pointer-coarse:min-h-11",
         className
       )}
     >
