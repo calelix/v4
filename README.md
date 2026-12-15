@@ -10,7 +10,7 @@ AI Agent를 활용해 바이브 코딩으로 개발하는 개인 사이트 프�
 - **프레임워크 및 라이브러리**: Next.js 16 App Router
 - **UI 및 스타일**: Base UI, Tailwind CSS 4
 - **컴포넌트 개발**: Storybook 11
-- **테스트**: Vitest 5, React Testing Library
+- **테스트**: Vitest 5, React Testing Library, Playwright
 - **블로그**: MDX, Shiki
 - **패키지 관리**: pnpm 12.28.0
 
