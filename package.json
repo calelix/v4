@@ -15,6 +15,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx,css}\"",
     "format:check": "pnpm lint && prettier --check \"**/*.{ts,tsx,css}\"",
@@ -48,8 +50,11 @@
   },
   "devDependencies": {
     "@eslint/css": "2.0.1",
+    "@storybook/addon-themes": "11.0.5",
+    "@storybook/nextjs-vite": "11.0.5",
     "@stylistic/eslint-plugin": "^6.0.1",
     "@tailwindcss/turbopack": "^4.3.5",
+    "@tailwindcss/vite": "4.3.5",
     "@tanstack/intent": "0.5.7",
     "@types/mdx": "^2.0.14",
     "@types/node": "^20",
@@ -60,9 +65,11 @@
     "eslint-config-next": "16.4.6",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "storybook": "11.0.5",
     "tailwind-csstree": "0.4.3",
     "tailwindcss": "^4",
-    "typescript": "^7.0.2"
+    "typescript": "7.1.1-rc",
+    "vite": "8.4.2"
   },
   "intent": {
     "skills": [

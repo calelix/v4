@@ -9,6 +9,7 @@ AI Agent를 활용해 바이브 코딩으로 개발하는 개인 사이트 프�
 - **언어 및 런타임**: TypeScript 7, Node.js 26 LTS
 - **프레임워크 및 라이브러리**: Next.js 16 App Router
 - **UI 및 스타일**: Base UI, Tailwind CSS 4
+- **컴포넌트 개발**: Storybook 11
 - **블로그**: MDX, Shiki
 - **패키지 관리**: pnpm 12.28.0
 
@@ -29,3 +30,15 @@ AI Agent를 활용해 바이브 코딩으로 개발하는 개인 사이트 프�
 3. 브라우저에서 확인합니다.
 
    - 홈페이지 `http://localhost:3000`
+
+## Storybook
+
+1. Storybook 개발 서버를 시작합니다.
+
+   ```sh
+   pnpm storybook
+   ```
+
+2. 브라우저에서 확인합니다.
+
+   - Storybook `http://localhost:6006`
