@@ -120,6 +120,12 @@ Enforce constraints this repository controls through APIs, types, lint rules, or
 - Start a new Codex thread when the objective changes. Assign exactly one objective to each thread and each subagent. When the cause is unclear, separate the investigation from the fix. When changing both the UI and the API, split the work into frontend and backend tasks.
 - Split large features into planning, implementation, and QA. If the work includes deployment, separate the changes from release checks. When a review is needed, separate implementation from review.
 
+### Testing Standards
+
+- Before creating, changing, reviewing, or deleting tests, or working on a feature, bug fix, or refactor, read `.agents/skills/testing-standards/SKILL.md`. Each assigned subagent must read it directly before its work.
+- Have a subagent other than the implementer independently review test changes and decisions to omit tests against all applicable requirements in the `testing-standards` skill. Assign the review explicitly and resolve or report its findings. The reviewer does not delegate another review of its own review.
+- In the completion report, state which tests were written or changed, or explain why tests were omitted, alongside verification results and remaining risks.
+
 ### Subagent Delegation
 
 - When delegating, assign work according to the role descriptions in `.codex/agents/`.
