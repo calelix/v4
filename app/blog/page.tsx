@@ -36,9 +36,12 @@ export default async function BlogPage() {
                       href={blogPostHref(post.category.slug, post.slug)}
                       className="grid min-h-11 min-w-0 gap-1 rounded-sm py-3 text-foreground underline decoration-foreground/25 decoration-1 underline-offset-2 transition-colors duration-200 hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none"
                     >
-                      <span className="font-emphasis text-base font-semibold wrap-anywhere break-keep">
+                      <h3
+                        className="font-emphasis text-base font-semibold wrap-anywhere break-keep"
+                        style={{ color: "inherit" }}
+                      >
                         {post.title}
-                      </span>
+                      </h3>
                       <span className="text-xs text-muted-foreground">
                         <span className="inline-flex flex-wrap gap-x-3">
                           <span>{post.category.name}</span>

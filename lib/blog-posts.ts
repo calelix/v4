@@ -1,18 +1,12 @@
-import { readFile } from "node:fs/promises"
-import { join } from "node:path"
-
 import type { ComponentType } from "react"
+
+import { postModules, readPostSource } from "@/lib/blog-content"
 
 import { parseBlogPostMetadata } from "./blog-post-metadata"
 
 type Heading = { id: string; title: string }
 export type BlogChapter = Heading & { sections: Heading[] }
-
-const postModules = import.meta.glob<{ default: ComponentType; __blogOutline: BlogChapter[] }>([
-  "/content/*/*.mdx",
-  // Turbopack interprets ? in imported filenames as a query and cannot resolve them.
-  "!/content/*/*[?]*.mdx",
-])
+export type BlogPostModule = { default: ComponentType; __blogOutline: BlogChapter[] }
 
 export const blogCategories = [
   {
@@ -37,13 +31,13 @@ type BlogCategoryDefinition = (typeof blogCategories)[number]
 export type BlogCategory = Awaited<ReturnType<typeof loadBlogCategory>>
 
 async function loadBlogCategory(category: BlogCategoryDefinition) {
-  const prefix = `/content/${category.slug}/`
+  const prefix = `./${category.slug}/`
   const posts = await Promise.all(
     Object.keys(postModules)
       .filter((path) => path.startsWith(prefix))
       .map(async (path) => {
         const filename = path.slice(prefix.length)
-        const source = await readFile(join(process.cwd(), "content", category.slug, filename), "utf8")
+        const source = await readPostSource(category.slug, filename)
         const metadata = parseBlogPostMetadata(source, path)
         if (!metadata) {
           return
@@ -70,5 +64,5 @@ export async function getBlogCategories() {
 }
 
 export async function getBlogPost(category: string, slug: string) {
-  return postModules[`/content/${category}/${slug}.mdx`]()
+  return postModules[`./${category}/${slug}.mdx`]()
 }

@@ -10,6 +10,11 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
+    files: ["e2e/**/*.e2e.ts"],
+    languageOptions: { parserOptions: { projectService: true } },
+    rules: { "@typescript-eslint/no-floating-promises": "error" },
+  },
+  {
     files: ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
     plugins: { local },
     rules: { curly: ["error", "all"], "local/jsx-return-parens": "error", "local/switch-case-braces": "error" },
@@ -63,7 +68,8 @@ const eslintConfig = defineConfig([
     "app/styles/vendor/**/*.css",
     "components/ui/**",
     // Default ignores of eslint-config-next:
-    ".next/**",
+    "**/.next/**",
+    "**/.next-e2e/**",
     "out/**",
     "build/**",
     "storybook-static/**",

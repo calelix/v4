@@ -4,6 +4,7 @@ components/ui/**
 dist/
 node_modules/
 .next/
+.next-e2e/
 .turbo/
 coverage/
 storybook-static/

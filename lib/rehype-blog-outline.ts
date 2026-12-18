@@ -1,4 +1,4 @@
-import { relative, sep } from "node:path"
+import { relative, resolve, sep } from "node:path"
 
 import { valueToEstree } from "estree-util-value-to-estree"
 import { define } from "unist-util-mdx-define"
@@ -70,9 +70,14 @@ function setAttribute(node: MdxNode, name: "id" | "tabIndex", value: string | nu
 }
 
 export default function rehypeBlogOutline(contentDirectory: string) {
+  const contentDirectories = [contentDirectory, resolve(contentDirectory, "../e2e/fixtures/content")]
+
   return (tree: RehypeRoot & MdxNode, file: DefineParameters[1]) => {
-    const [category, filename, ...rest] = relative(contentDirectory, file.path).split(sep)
-    if (!category || category === ".." || !filename?.endsWith(".mdx") || rest.length) {
+    const isBlogPost = contentDirectories.some((directory) => {
+      const [category, filename, ...rest] = relative(directory, file.path).split(sep)
+      return category && category !== ".." && filename?.endsWith(".mdx") && !rest.length
+    })
+    if (!isBlogPost) {
       return
     }
 
