@@ -36,6 +36,7 @@
     "@tanstack/react-table": "^9.3.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "embla-carousel-react": "^8.6.0",
     "estree-util-value-to-estree": "^3.5.0",
     "fumadocs-core": "16.20.4",
     "gray-matter": "^4.0.3",
