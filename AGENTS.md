@@ -97,6 +97,25 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - Obtain approval before adding new packages, changing the database schema, or modifying authentication, authorization, or payment logic.
 - For destructive commands such as deleting or reinitializing a database, force-pushing, or performing a Git reset, write only an execution plan.
 
+### Task Separation
+
+- Start a new Codex thread when the objective changes. Assign exactly one objective to each thread and each subagent. When the cause is unclear, separate the investigation from the fix. When changing both the UI and the API, split the work into frontend and backend tasks.
+- Split large features into planning, implementation, and QA. If the work includes deployment, separate the changes from release checks. When a review is needed, separate implementation from review.
+
+### Subagent Delegation
+
+- The main agent owns requirements, planning, delegation, integration, final verification, and communication with the user. Only the main agent delegates.
+- By default, invoke an implementation subagent for implementation work, including sequential or single tasks, bug fixes, tests, and documentation. Delegate independent work in parallel and assign tightly coupled changes to one agent. The main agent may implement directly only for trivial changes, when delegation is unavailable, or when a blocker requires direct intervention. Agree on shared interfaces before parallel implementation. Assign each file to one writer at a time. Use `t1-implementer` for routine changes or `t1-complex-implementer` for complex changes with an agreed plan.
+- Give each agent a bounded objective, relevant paths, constraints, and a completion check. Only implementation subagents may edit assigned files. Filter large inputs locally and use `t0-triage` when the remaining classification requires judgment.
+- For independent review or QA, spawn `t1-reviewer` with the requirements and the change to inspect. Verify findings against the code before assigning fixes.
+- Retry only when new evidence changes the approach. If an unresolved cross-layer failure or competing hypotheses would change the fix, send the evidence and one diagnostic question to `t2-analyst`. Use `xhigh` or `max` at most once per objective for analysis, planning, or review.
+
+### Testing Standards
+
+- Before creating, changing, reviewing, or deleting tests, or working on a feature, bug fix, or refactor, read `.agents/skills/testing-standards/SKILL.md`. Each assigned subagent must read it directly before its work.
+- Have a subagent other than the implementer independently review test changes and decisions to omit tests against all applicable requirements in the `testing-standards` skill. Assign the review explicitly and resolve or report its findings. The reviewer does not delegate another review of its own review.
+- In the completion report, state which tests were written or changed, or explain why tests were omitted, alongside verification results and remaining risks.
+
 ### Comments
 
 Assume nearly all comments are unnecessary. Write or keep a comment only if it fits one of the five exceptions below and omitting it would lose necessary information or affect required tool behavior.
@@ -109,30 +128,17 @@ Assume nearly all comments are unnecessary. Write or keep a comment only if it f
 
 Enforce constraints this repository controls through APIs, types, lint rules, or tests.
 
+### shadcn/ui Components
+
+- Do not directly edit, format, or automatically fix files under `components/ui/**`.
+- Install, update, or reinstall components only with the official shadcn CLI and preserve its generated files.
+- Apply project-specific styles and behavior at the usage site or in wrappers outside `components/ui/**`.
+
 ### Vendored CSS
 
 - Store only unmodified external CSS with a traceable, reproducible source in the vendor directory. ESLint and Prettier skip CSS in this directory.
 - Keep app-specific CSS overrides in stylesheets covered by ESLint and Prettier.
 - Move existing CSS into the vendor directory only when the user explicitly directs you to.
-
-### Task Separation
-
-- Start a new Codex thread when the objective changes. Assign exactly one objective to each thread and each subagent. When the cause is unclear, separate the investigation from the fix. When changing both the UI and the API, split the work into frontend and backend tasks.
-- Split large features into planning, implementation, and QA. If the work includes deployment, separate the changes from release checks. When a review is needed, separate implementation from review.
-
-### Testing Standards
-
-- Before creating, changing, reviewing, or deleting tests, or working on a feature, bug fix, or refactor, read `.agents/skills/testing-standards/SKILL.md`. Each assigned subagent must read it directly before its work.
-- Have a subagent other than the implementer independently review test changes and decisions to omit tests against all applicable requirements in the `testing-standards` skill. Assign the review explicitly and resolve or report its findings. The reviewer does not delegate another review of its own review.
-- In the completion report, state which tests were written or changed, or explain why tests were omitted, alongside verification results and remaining risks.
-
-### Subagent Delegation
-
-- The main agent handles self-contained work directly and owns integration and final verification. Only the main agent delegates. Separate task phases do not require separate agents.
-- Delegate independent work when the expected savings in time, cost, or context outweigh coordination overhead. Agree on shared interfaces before parallel implementation. Assign each file to one writer at a time. Use `t1-implementer` for routine changes or `t1-complex-implementer` for complex changes with an agreed plan.
-- Give each agent a bounded objective, relevant paths, constraints, and a completion check. Only implementation subagents may edit assigned files. Filter large inputs locally and use `t0-triage` when the remaining classification requires judgment.
-- For independent review or QA, spawn `t1-reviewer` with the requirements and the change to inspect. Verify findings against the code before assigning fixes.
-- Retry only when new evidence changes the approach. If an unresolved cross-layer failure or competing hypotheses would change the fix, send the evidence and one diagnostic question to `t2-analyst`. Use `xhigh` or `max` at most once per objective for analysis, planning, or review.
 
 ### Verification and Completion Reporting
 
