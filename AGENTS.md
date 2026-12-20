@@ -128,17 +128,19 @@ Enforce constraints this repository controls through APIs, types, lint rules, or
 
 ### Subagent Delegation
 
-- When delegating, assign work according to the role descriptions in `.codex/agents/`.
-- If the same failure occurs twice with Terra or the cause spans multiple layers, assign analysis and planning to `t2-analyst`. Once analysis and planning are complete, hand off implementation to `t1-implementer` or `t1-complex-implementer` based on the implementation scope.
-- If a difficult problem remains unresolved after two attempts with Sol, decide whether to assign the analysis to `t3-deep-analyst`.
-- Use `xhigh` or `max` once, with the scope limited to one of analysis, planning, or review.
+- The main agent handles self-contained work directly and owns integration and final verification. Only the main agent delegates. Separate task phases do not require separate agents.
+- Delegate independent work when the expected savings in time, cost, or context outweigh coordination overhead. Agree on shared interfaces before parallel implementation. Assign each file to one writer at a time. Use `t1-implementer` for routine changes or `t1-complex-implementer` for complex changes with an agreed plan.
+- Give each agent a bounded objective, relevant paths, constraints, and a completion check. Only implementation subagents may edit assigned files. Filter large inputs locally and use `t0-triage` when the remaining classification requires judgment.
+- For independent review or QA, spawn `t1-reviewer` with the requirements and the change to inspect. Verify findings against the code before assigning fixes.
+- Retry only when new evidence changes the approach. If an unresolved cross-layer failure or competing hypotheses would change the fix, send the evidence and one diagnostic question to `t2-analyst`. Use `xhigh` or `max` at most once per objective for analysis, planning, or review.
 
 ### Verification and Completion Reporting
 
 - Before finishing, check the size of the diff, run the relevant tests, and perform manual checks. For UI changes, use a browser to inspect the rendered UI and check for console errors. Check the affected data flow.
 - When using Superpowers, use `systematic-debugging` to investigate the cause and `verification-before-completion` to verify the work before finishing. Use GitHub to check PRs and investigate CI failures.
 - Before deployment, review the diff summary and check for changes to authentication, authorization, payment, or data. Check for new packages and database migrations, review test results, identify screens that need manual verification, and confirm the rollback procedure. Report the highest-risk items first.
-- In the completion report, list the files changed, the reasons for the changes, verification commands and results, and remaining risks. For bug fixes, also explain the cause.
+- Lead the completion report with the result. Include changed file paths, relevant line numbers, reasons for changes, and the actual verification commands and their output. For bug fixes, explain the cause.
+- Report unfinished work, failures, and remaining risks when present. Mark unverified claims as `Unverified`.
 
 ### Documentation and Responses
 
@@ -146,4 +148,4 @@ Enforce constraints this repository controls through APIs, types, lint rules, or
 - Check the document's purpose, who it can be shared with, and whether sources are required. Distinguish facts, interpretations, and proposals. Mark content absent from the source material as `Needs confirmation`. For competitor research, record the source URLs and the date you checked them.
 - For public-facing copy, check that it accurately describes the actual functionality and that you have permission to use customer names and figures. Flag exaggerations, unsupported figures, and legal or brand risks.
 - Communicate outcomes, evidence, and blockers directly and concisely. Omit formulaic greetings, self-praise, unnecessary explanations, apologies, self-blame, euphemisms, exaggeration, meaningless modifiers, decorative emoji, and repeated summaries.
-- Use one line each for work completed, work remaining, and work that failed. Include file paths and line numbers, along with the actual commands and their output. Mark anything uncertain as `Unverified`.
+- Use short, clear sentences. Omit empty sections and repeated details.
