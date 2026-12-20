@@ -34,7 +34,16 @@ Use the least expensive layer that can reliably expose the failure. Combine laye
 - Use Vitest for unit, integration, and component tests. Place `*.test.ts` or `*.test.tsx` near the code under test.
 - Choose filenames that, together with their directory, identify the subject and scope of verification.
 - Use Playwright for browser journeys in `e2e/*.e2e.ts`, matching `playwright.config.ts`. Avoid repeating lower-level cases in a browser journey when existing tests cover the logic.
-- Run `pnpm test:run` for Vitest and `pnpm test:e2e` for Playwright as relevant. Install the configured browser with `pnpm exec playwright install chromium` when needed. The Playwright configuration builds and starts the app on port 3100.
+- Run `pnpm test:run` for Vitest and `pnpm test:e2e` for browser journeys. Each Playwright run builds the app once into `.next-e2e` using `tsconfig.build.json` and blog content from `e2e/fixtures/content`, then starts the production server on port 3100. The ordinary development server can keep running on port 3000. Install the configured browser with `pnpm exec playwright install chromium` when needed.
+- Run `pnpm typecheck` and `pnpm test:e2e` sequentially in the same checkout because both regenerate `next-env.d.ts`.
+
+## Playwright practices
+
+- Prefer locators based on roles, accessible names, labels, or text. Scope or filter locators to identify the intended element. Avoid CSS, XPath, and DOM structure where user-facing locators are available. Use positional locators when ordering is part of the behavior under test.
+- Use auto-retrying web-first assertions for observable conditions. Use `expect.poll` when built-in assertions cannot express the condition. Await Playwright operations and assertions.
+- Control test data and assert specific expected outcomes. When testing changing data, verify that the selected item matches the destination and its content.
+- Avoid testing third-party services. Intercept external requests when they affect determinism, keeping any mock faithful to the external contract.
+- Run browser journeys in CI and retain failure reports. Configure a trace on the first retry to help diagnose CI failures.
 
 ## Workflows
 
