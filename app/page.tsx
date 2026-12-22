@@ -34,7 +34,7 @@ export default function Page() {
 
   return (
     <main className="min-h-svh px-5 sm:px-8 lg:px-12 xl:px-16">
-      <div className="mx-auto w-full max-w-4xl">
+      <div className="mx-auto flex min-h-svh w-full max-w-4xl flex-col">
         <section
           className={cn(
             "relative grid grid-cols-1 content-start gap-4 py-8 sm:gap-6 sm:py-12 lg:py-16 xl:py-22 max-md:landscape:gap-3 max-md:landscape:py-4",
@@ -119,6 +119,14 @@ export default function Page() {
             <p className="mt-1">일상에서의 사진을 게시하고 있습니다.</p>
           </div>
         </nav>
+        <div className="ms-auto mt-auto pb-8 sm:pb-12 lg:pb-16">
+          <Link
+            href="/about"
+            className="inline-flex min-h-11 items-center rounded-sm font-emphasis text-sm font-semibold site-link"
+          >
+            이곳을 꾸린 이야기
+          </Link>
+        </div>
       </div>
     </main>
   )
