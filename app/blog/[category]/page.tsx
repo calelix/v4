@@ -58,13 +58,15 @@ export default async function BlogCategoryPage({ params }: BlogCategoryPageProps
                       href={blogPostHref(entry.slug, post.slug)}
                       aria-describedby={post.description ? `${id}-description ${id}-date` : `${id}-date`}
                       className={cn(
-                        "col-start-2 inline-flex w-fit max-w-full min-w-11 items-end rounded-sm font-emphasis text-base font-semibold wrap-anywhere break-keep text-foreground underline decoration-foreground/25 decoration-1 underline-offset-2 transition-colors duration-200 hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none",
+                        "col-start-2 inline-flex w-fit max-w-full min-w-11 items-end rounded-sm font-emphasis text-base font-semibold wrap-anywhere break-keep list-link",
                         index === 0
                           ? "relative before:absolute before:inset-x-0 before:bottom-0 before:h-full before:min-h-8 pointer-coarse:before:min-h-11"
                           : "min-h-8 pointer-coarse:min-h-11"
                       )}
                     >
-                      <span className="min-w-0">{post.title}</span>
+                      <span data-list-title className="min-w-0">
+                        {post.title}
+                      </span>
                     </Link>
                     {post.description && (
                       <p

@@ -34,9 +34,10 @@ export default async function BlogPage() {
                   <li key={`${post.category.slug}/${post.slug}`} className="border-b border-border">
                     <Link
                       href={blogPostHref(post.category.slug, post.slug)}
-                      className="grid min-h-11 min-w-0 gap-1 rounded-sm py-3 text-foreground underline decoration-foreground/25 decoration-1 underline-offset-2 transition-colors duration-200 hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none"
+                      className="grid min-h-11 min-w-0 gap-1 rounded-sm py-3 list-link"
                     >
                       <h3
+                        data-list-title
                         className="font-emphasis text-base font-semibold wrap-anywhere break-keep"
                         style={{ color: "inherit" }}
                       >
@@ -64,9 +65,9 @@ export default async function BlogPage() {
                   >
                     <Link
                       href={blogCategoryHref(category.slug)}
-                      className="inline-flex min-h-8 min-w-11 items-start rounded-sm underline decoration-foreground/25 decoration-1 underline-offset-2 transition-colors duration-200 hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none pointer-coarse:min-h-11"
+                      className="inline-flex min-h-8 min-w-11 items-start rounded-sm list-link pointer-coarse:min-h-11"
                     >
-                      {category.name}
+                      <span data-list-title>{category.name}</span>
                     </Link>
                   </h2>
                   <p className="text-muted-foreground">{category.description}</p>

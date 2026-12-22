@@ -15,7 +15,7 @@ export default function Page() {
     <span className="flex flex-wrap items-center gap-x-4 md:grid md:gap-x-0">
       <a
         href="mailto:jgpark7281@gmail.com"
-        className="inline-flex min-h-11 min-w-11 items-center rounded-sm font-emphasis text-sm leading-none font-semibold text-foreground underline decoration-foreground/25 decoration-1 underline-offset-2 transition-colors duration-200 hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none md:min-h-8 pointer-coarse:min-h-11"
+        className="inline-flex min-h-11 min-w-11 items-center rounded-sm font-emphasis text-sm leading-none font-semibold site-link md:min-h-8 pointer-coarse:min-h-11"
       >
         Email
       </a>
@@ -24,7 +24,7 @@ export default function Page() {
         rel="noopener"
         target="_blank"
         aria-describedby="github-new-tab"
-        className="inline-flex min-h-11 min-w-11 items-center gap-1 rounded-sm font-emphasis text-sm leading-none font-semibold text-foreground underline decoration-foreground/25 decoration-1 underline-offset-2 transition-colors duration-200 hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none md:min-h-8 pointer-coarse:min-h-11"
+        className="inline-flex min-h-11 min-w-11 items-center gap-1 rounded-sm font-emphasis text-sm leading-none font-semibold site-link md:min-h-8 pointer-coarse:min-h-11"
       >
         GitHub
         <RiArrowRightUpLine aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />
@@ -100,7 +100,7 @@ export default function Page() {
             <h2 className="scroll-mt-6 font-emphasis text-lg font-semibold">
               <Link
                 href="/blog"
-                className="inline-flex min-h-8 min-w-11 items-center rounded-sm underline decoration-foreground/25 decoration-1 underline-offset-2 transition-colors duration-200 hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none pointer-coarse:min-h-11"
+                className="inline-flex min-h-8 min-w-11 items-center rounded-sm site-link pointer-coarse:min-h-11"
               >
                 서재
               </Link>
@@ -111,7 +111,7 @@ export default function Page() {
             <h2 className="scroll-mt-6 font-emphasis text-lg font-semibold">
               <Link
                 href="/moments"
-                className="inline-flex min-h-8 min-w-11 items-center rounded-sm underline decoration-foreground/25 decoration-1 underline-offset-2 transition-colors duration-200 hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none pointer-coarse:min-h-11"
+                className="inline-flex min-h-8 min-w-11 items-center rounded-sm site-link pointer-coarse:min-h-11"
               >
                 사진첩
               </Link>

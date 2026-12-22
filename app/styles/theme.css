@@ -57,8 +57,8 @@
   font-weight: 600;
 }
 
-a.underline {
-  @apply text-brand;
+@utility site-link {
+  @apply text-brand underline decoration-1 underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
 
   text-decoration-color: color-mix(in srgb, var(--brand, currentColor) 50%, transparent);
 
@@ -72,16 +72,22 @@ a.underline {
     text-decoration-color: currentColor;
   }
 
-  &:focus-visible {
-    @apply outline-ring;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     @apply duration-200;
 
     transition-property: color, text-decoration-color;
     transition-timing-function: ease;
     transition-delay: 0s;
+  }
+}
+
+@utility list-link {
+  @apply site-link;
+
+  text-decoration-line: none;
+
+  &:is(:hover, :focus-visible) > [data-list-title] {
+    @apply underline decoration-1 underline-offset-2;
   }
 }
 
