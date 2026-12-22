@@ -43,22 +43,16 @@ export default async function BlogCategoryPage({ params }: BlogCategoryPageProps
           {entry.posts.length === 0 ? (
             <p className="text-sm wrap-anywhere break-keep text-muted-foreground">아직 공개된 글이 없습니다.</p>
           ) : (
-            <ol
-              role="list"
-              className="grid list-none grid-cols-[minmax(2ch,max-content)_minmax(0,1fr)] gap-x-2 gap-y-4 sm:gap-x-3 sm:gap-y-5"
-            >
+            <ol role="list" className="grid list-none gap-y-4 sm:gap-y-5">
               {entry.posts.map((post, index) => {
                 const id = `post-${encodeURIComponent(post.slug)}`
                 return (
-                  <li key={post.slug} className="col-span-2 grid min-w-0 grid-cols-subgrid items-baseline gap-y-1">
-                    <span aria-hidden="true" className="text-right text-xs text-muted-foreground tabular-nums">
-                      {index + 1}
-                    </span>
+                  <li key={post.slug} className="grid min-w-0 items-baseline gap-y-1">
                     <Link
                       href={blogPostHref(entry.slug, post.slug)}
                       aria-describedby={post.description ? `${id}-description ${id}-date` : `${id}-date`}
                       className={cn(
-                        "col-start-2 inline-flex w-fit max-w-full min-w-11 items-end rounded-sm font-emphasis text-base font-semibold wrap-anywhere break-keep list-link",
+                        "inline-flex w-fit max-w-full min-w-11 items-end rounded-sm font-emphasis text-base font-semibold wrap-anywhere break-keep list-link",
                         index === 0
                           ? "relative before:absolute before:inset-x-0 before:bottom-0 before:h-full before:min-h-8 pointer-coarse:before:min-h-11"
                           : "min-h-8 pointer-coarse:min-h-11"
@@ -69,17 +63,14 @@ export default async function BlogCategoryPage({ params }: BlogCategoryPageProps
                       </span>
                     </Link>
                     {post.description && (
-                      <p
-                        id={`${id}-description`}
-                        className="col-start-2 min-w-0 truncate text-sm text-muted-foreground"
-                      >
+                      <p id={`${id}-description`} className="min-w-0 truncate text-sm text-muted-foreground">
                         {post.description}
                       </p>
                     )}
                     <time
                       id={`${id}-date`}
                       dateTime={post.publishedAt}
-                      className="col-start-2 text-xs whitespace-nowrap text-muted-foreground"
+                      className="text-xs whitespace-nowrap text-muted-foreground"
                     >
                       {formatBlogPublicationDate(post.publishedAt)}
                     </time>
