@@ -1,0 +1,65 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "env": {
+    "development": {
+      "name": "calelix-moments-dev",
+      "vars": {
+        "ENVIRONMENT": "development",
+      },
+      "r2_buckets": [
+        {
+          "binding": "BUCKET",
+          "bucket_name": "jgpark-gallery-dev",
+        },
+      ],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "moments-v2-dev",
+          "database_id": "d44183c0-b5f5-447e-bd09-165d04b0b051",
+        },
+      ],
+      "queues": {
+        "consumers": [
+          {
+            "queue": "moments-changes-dev",
+            "max_batch_size": 10,
+            "max_batch_timeout": 2,
+            "max_concurrency": 1,
+          },
+        ],
+      },
+    },
+    "production": {
+      "name": "calelix-moments",
+      "vars": {
+        "ENVIRONMENT": "production",
+      },
+      "r2_buckets": [
+        {
+          "binding": "BUCKET",
+          "bucket_name": "jgpark-gallery",
+        },
+      ],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "moments-v2",
+          "database_id": "12705c38-d377-4a1e-b16e-124e0243cdb8",
+        },
+      ],
+      "queues": {
+        "consumers": [
+          {
+            "queue": "moments-changes",
+            "max_batch_size": 10,
+            "max_batch_timeout": 2,
+            "max_concurrency": 1,
+          },
+        ],
+      },
+    },
+  },
+}

@@ -78,6 +78,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "storybook-static/**",
     "next-env.d.ts",
+    "cloudflare/moments/worker-configuration.d.ts",
   ]),
 ]);
 

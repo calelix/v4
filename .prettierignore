@@ -10,3 +10,4 @@ coverage/
 storybook-static/
 pnpm-lock.yaml
 .pnpm-store/
+cloudflare/moments/worker-configuration.d.ts
