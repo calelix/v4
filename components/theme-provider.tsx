@@ -2,11 +2,17 @@
 
 import * as React from "react"
 
-import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
+import {
+  ThemeProvider as NextThemesProvider,
+  useTheme,
+} from "next-themes"
 
 interface ThemeProviderProps extends React.ComponentProps<typeof NextThemesProvider> {}
 
-function ThemeProvider({ children, ...props }: ThemeProviderProps) {
+function ThemeProvider({
+  children,
+  ...props
+}: ThemeProviderProps) {
   return (
     <NextThemesProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange {...props}>
       <ThemeHotkey />
@@ -29,7 +35,10 @@ function isTypingTarget(target: EventTarget | null) {
 }
 
 function ThemeHotkey() {
-  const { resolvedTheme, setTheme } = useTheme()
+  const {
+    resolvedTheme,
+    setTheme,
+  } = useTheme()
 
   React.useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -37,7 +46,11 @@ function ThemeHotkey() {
         return
       }
 
-      if (event.metaKey || event.ctrlKey || event.altKey) {
+      if (
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey
+      ) {
         return
       }
 

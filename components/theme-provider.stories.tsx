@@ -1,12 +1,21 @@
-import { useTheme } from "next-themes"
+import {
+  useTheme,
+} from "next-themes"
 
 import preview from "@/.storybook/preview"
-import { Button } from "@/components/ui/button"
+import {
+  Button,
+} from "@/components/ui/button"
 
-import { ThemeProvider } from "./theme-provider"
+import {
+  ThemeProvider,
+} from "./theme-provider"
 
 function ThemeStatus() {
-  const { resolvedTheme, setTheme } = useTheme()
+  const {
+    resolvedTheme,
+    setTheme,
+  } = useTheme()
   const isDark = resolvedTheme === "dark"
 
   const toggleTheme = () => {
@@ -29,12 +38,20 @@ function ThemeStatus() {
 const meta = preview.meta({
   title: "Components/Theme Provider",
   component: ThemeProvider,
-  parameters: { layout: "centered", themes: { disable: true } },
+  parameters: {
+    layout: "centered",
+    themes: {
+      disable: true,
+    },
+  },
 })
 
 export const Default = meta.story({
   beforeEach() {
-    const { classList, style } = document.documentElement
+    const {
+      classList,
+      style,
+    } = document.documentElement
     const hadLight = classList.contains("light")
     const hadDark = classList.contains("dark")
     const colorScheme = style.getPropertyValue("color-scheme")
@@ -47,7 +64,12 @@ export const Default = meta.story({
     }
   },
   render: () => (
-    <ThemeProvider storageKey="storybook-theme-provider" scriptProps={{ type: "text/plain" }}>
+    <ThemeProvider
+      storageKey="storybook-theme-provider"
+      scriptProps={{
+        type: "text/plain",
+      }}
+    >
       <ThemeStatus />
     </ThemeProvider>
   ),

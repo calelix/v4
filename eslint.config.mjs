@@ -11,7 +11,6 @@ const eslintConfig = defineConfig([
   ...nextTs,
   {
     files: ["e2e/**/*.e2e.ts"],
-    languageOptions: { parserOptions: { projectService: true } },
     rules: { "@typescript-eslint/no-floating-promises": "error" },
   },
   {
@@ -49,22 +48,27 @@ const eslintConfig = defineConfig([
     languageOptions: { customSyntax: tailwind4 },
   },
   {
-    files: ["app/layout.tsx"],
+    files: ["**/*.{ts,tsx}"],
+    languageOptions: { parserOptions: { projectService: { allowDefaultProject: [".storybook/main.ts"] } } },
     plugins: { "@stylistic": stylistic },
     rules: {
-      "@stylistic/list-style": ["error", {
-        overrides: {
-          "()": "off",
-          "[]": "off",
-          "{}": "off",
-          "<>": "off",
-          ObjectExpression: { singleLine: { spacing: "always", maxItems: 1 } },
-        },
-      }],
+      "@typescript-eslint/no-unnecessary-type-assertion": "error",
+      "local/prefer-named-condition": "warn",
+      "local/public-functions-first": "error",
+      "@stylistic/padding-line-between-statements": [
+        "error",
+        { blankLine: "always", prev: "*", next: ["return", "continue"] },
+        { blankLine: "always", prev: ["var", "let", "const"], next: ["if", "for", "while", "do", "switch", "try"] },
+      ],
+      "no-nested-ternary": "error",
     },
   },
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    "**/.agents/**",
+    "docs/**",
+    "dist/**",
+    "coverage/**",
     "app/styles/vendor/**/*.css",
     "components/ui/**",
     // Default ignores of eslint-config-next:

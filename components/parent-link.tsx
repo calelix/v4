@@ -1,4 +1,6 @@
-import type { ReactNode } from "react"
+import type {
+  ReactNode,
+} from "react"
 
 import Link from "next/link"
 
@@ -7,7 +9,10 @@ interface ParentLinkProps {
   children: ReactNode
 }
 
-export function ParentLink({ href, children }: ParentLinkProps) {
+export function ParentLink({
+  href,
+  children,
+}: ParentLinkProps) {
   return (
     <div className="mb-2 flex w-fit items-center xl:absolute xl:top-0 xl:right-full xl:mr-12 xl:mb-0">
       <Link

@@ -1,10 +1,14 @@
 "use client"
 
 import Giscus from "@giscus/react"
-import { useTheme } from "next-themes"
+import {
+  useTheme,
+} from "next-themes"
 
 export function BlogComments() {
-  const { resolvedTheme } = useTheme()
+  const {
+    resolvedTheme,
+  } = useTheme()
 
   return (
     <section aria-label="댓글" className="mt-12">

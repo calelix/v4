@@ -1,5 +1,11 @@
 export function blogSlugPath(slug: string) {
-  if (slug && slug !== "." && slug !== ".." && !slug.startsWith("~") && !/[#?%\\]/.test(slug)) {
+  if (
+    slug &&
+    slug !== "." &&
+    slug !== ".." &&
+    !slug.startsWith("~") &&
+    !/[#?%\\]/.test(slug)
+  ) {
     return slug
   }
 
@@ -16,5 +22,6 @@ export function blogPostHref(category: string, slug: string) {
 
 export function matchesBlogSlug(slug: string, routeSegment: string) {
   const segment = blogSlugPath(slug)
+
   return segment === routeSegment || encodeURIComponent(segment) === routeSegment
 }

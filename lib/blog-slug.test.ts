@@ -1,6 +1,15 @@
-import { describe, expect, it } from "vitest"
+import {
+  describe,
+  expect,
+  it,
+} from "vitest"
 
-import { blogCategoryHref, blogPostHref, blogSlugPath, matchesBlogSlug } from "./blog-slug"
+import {
+  blogCategoryHref,
+  blogPostHref,
+  blogSlugPath,
+  matchesBlogSlug,
+} from "./blog-slug"
 
 describe("blogSlugPath", () => {
   it.each(["example", "글 1", "v1.0", "a~b"])("preserves %j", (slug) => {

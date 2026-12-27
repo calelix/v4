@@ -1,27 +1,53 @@
-import { type ComponentProps, type CSSProperties, Fragment, isValidElement } from "react"
+import {
+  type ComponentProps,
+  type CSSProperties,
+  Fragment,
+  isValidElement,
+} from "react"
 
-import { type BundledLanguage, bundledLanguages, codeToTokens } from "shiki/bundle/web"
+import {
+  type BundledLanguage,
+  bundledLanguages,
+  codeToTokens,
+} from "shiki/bundle/web"
 
 interface MdxPreProps extends ComponentProps<"pre"> {}
 
-export async function MdxPre({ children, ...props }: MdxPreProps) {
+export async function MdxPre({
+  children,
+  ...props
+}: MdxPreProps) {
   if (!isValidElement<ComponentProps<"code">>(children) || children.type !== "code") {
     return (
       <pre {...props}>{children}</pre>
     )
   }
 
-  const { children: source, className, ...codeProps } = children.props
+  const {
+    children: source,
+    className,
+    ...codeProps
+  } = children.props
   const language = className?.match(/(?:^|\s)language-([^\s]+)/)?.[1]?.toLowerCase()
-  if (typeof source !== "string" || !language || !Object.hasOwn(bundledLanguages, language)) {
+
+  if (
+    typeof source !== "string" ||
+    !language ||
+    !Object.hasOwn(bundledLanguages, language)
+  ) {
     return (
       <pre {...props}>{children}</pre>
     )
   }
 
-  const { tokens } = await codeToTokens(source, {
+  const {
+    tokens,
+  } = await codeToTokens(source, {
     lang: language as BundledLanguage,
-    themes: { light: "github-light", dark: "nord" },
+    themes: {
+      light: "github-light",
+      dark: "nord",
+    },
     defaultColor: false,
     colorReplacements: {
       "github-light": {

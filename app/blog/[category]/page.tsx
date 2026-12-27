@@ -1,30 +1,70 @@
-import type { Metadata } from "next"
+import type {
+  Metadata,
+} from "next"
 import Link from "next/link"
-import { notFound } from "next/navigation"
+import {
+  notFound,
+} from "next/navigation"
 
-import { ParentLink } from "@/components/parent-link"
-import { formatBlogPublicationDate } from "@/lib/blog-post-list"
-import { blogCategories, getBlogCategory } from "@/lib/blog-posts"
-import { blogPostHref } from "@/lib/blog-slug"
-import { cn } from "@/lib/utils"
+import {
+  ParentLink,
+} from "@/components/parent-link"
+import {
+  formatBlogPublicationDate,
+} from "@/lib/blog-post-list"
+import {
+  blogCategories,
+  getBlogCategory,
+} from "@/lib/blog-posts"
+import {
+  blogPostHref,
+} from "@/lib/blog-slug"
+import {
+  cn,
+} from "@/lib/utils"
 
 export function generateStaticParams() {
-  return blogCategories.map(({ slug }) => ({ category: slug }))
+  return blogCategories.map(
+    ({
+      slug,
+    }) => ({
+      category: slug,
+    })
+  )
 }
 
-export async function generateMetadata({ params }: BlogCategoryPageProps): Promise<Metadata> {
-  const { category } = await params
-  const entry = blogCategories.find(({ slug }) => slug === category)
+export async function generateMetadata({
+  params,
+}: BlogCategoryPageProps): Promise<Metadata> {
+  const {
+    category,
+  } = await params
+  const entry = blogCategories.find(
+    ({
+      slug,
+    }) => slug === category
+  )
 
-  return entry ? { title: `${entry.name} | JGPARK`, description: entry.description } : {}
+  return entry
+    ? {
+        title: `${entry.name} | JGPARK`,
+        description: entry.description,
+      }
+    : {}
 }
 
 interface BlogCategoryPageProps {
-  params: Promise<{ category: string }>
+  params: Promise<{
+    category: string
+  }>
 }
 
-export default async function BlogCategoryPage({ params }: BlogCategoryPageProps) {
-  const { category } = await params
+export default async function BlogCategoryPage({
+  params,
+}: BlogCategoryPageProps) {
+  const {
+    category,
+  } = await params
   const entry = await getBlogCategory(category)
 
   if (!entry) {
@@ -46,6 +86,7 @@ export default async function BlogCategoryPage({ params }: BlogCategoryPageProps
             <ol role="list" className="grid list-none gap-y-4 sm:gap-y-5">
               {entry.posts.map((post, index) => {
                 const id = `post-${encodeURIComponent(post.slug)}`
+
                 return (
                   <li key={post.slug} className="grid min-w-0 items-baseline gap-y-1">
                     <Link

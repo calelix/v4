@@ -1,4 +1,6 @@
-import { PaperFold } from "@/components/paper-fold"
+import {
+  PaperFold,
+} from "@/components/paper-fold"
 
 export const metadata = {
   title: "이곳을 꾸린 이야기 | JGPARK",

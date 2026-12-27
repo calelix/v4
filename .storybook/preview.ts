@@ -1,11 +1,20 @@
-import addonThemes, { withThemeByClassName } from "@storybook/addon-themes"
-import { definePreview } from "@storybook/nextjs-vite"
+import addonThemes, {
+  withThemeByClassName,
+} from "@storybook/addon-themes"
+import {
+  definePreview,
+} from "@storybook/nextjs-vite"
 
 import "../app/globals.css"
-import { fontVariableClasses } from "@/app/fonts"
+import {
+  fontVariableClasses,
+} from "@/app/fonts"
 
 const withPreviewTheme = withThemeByClassName({
-  themes: { light: "light", dark: "dark" },
+  themes: {
+    light: "light",
+    dark: "dark",
+  },
   defaultTheme: "light",
   parentSelector: "html",
 })
@@ -20,7 +29,9 @@ const preview = definePreview({
   },
   decorators: [(Story, context) => (context.parameters.themes?.disable ? Story() : withPreviewTheme(Story, context))],
   parameters: {
-    nextjs: { appDirectory: true },
+    nextjs: {
+      appDirectory: true,
+    },
   },
 })
 

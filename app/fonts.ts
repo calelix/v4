@@ -1,4 +1,8 @@
-import { Asta_Sans, Grandiflora_One, Source_Code_Pro } from "next/font/google"
+import {
+  Asta_Sans,
+  Grandiflora_One,
+  Source_Code_Pro,
+} from "next/font/google"
 
 const astaSans = Asta_Sans({
   subsets: ["latin"],

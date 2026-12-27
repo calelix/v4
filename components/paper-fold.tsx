@@ -2,7 +2,9 @@
 
 import "@/app/styles/fold.css"
 
-import { motion } from "motion/react"
+import {
+  motion,
+} from "motion/react"
 import Link from "next/link"
 
 const MotionLink = motion.create(Link)
@@ -12,22 +14,70 @@ const raisedPath = "M48 0 Q25 3 1.5 2.8 Q3 27 0 48 Z"
 const pressedPath = "M48 0 Q24 2 0.5 1.5 Q2 28 0 48 Z"
 
 const shapeVariants = {
-  rest: { d: restingPath, transition: { type: "spring" as const, stiffness: 210, damping: 19 } },
-  raised: { d: raisedPath, transition: { type: "spring" as const, stiffness: 260, damping: 20 } },
-  pressed: { d: pressedPath, transition: { type: "spring" as const, stiffness: 420, damping: 24 } },
+  rest: {
+    d: restingPath,
+    transition: {
+      type: "spring" as const,
+      stiffness: 210,
+      damping: 19,
+    },
+  },
+  raised: {
+    d: raisedPath,
+    transition: {
+      type: "spring" as const,
+      stiffness: 260,
+      damping: 20,
+    },
+  },
+  pressed: {
+    d: pressedPath,
+    transition: {
+      type: "spring" as const,
+      stiffness: 420,
+      damping: 24,
+    },
+  },
 }
 
 const lightVariants = {
-  rest: { x: 0, y: 0, opacity: 0, transition: { duration: 0.45, ease: "easeOut" as const } },
-  raised: { x: 6, y: 6, opacity: 0.3, transition: { duration: 0.4, delay: 0.05, ease: "easeOut" as const } },
-  pressed: { x: 8, y: 8, opacity: 0.4, transition: { duration: 0.18, ease: "easeOut" as const } },
+  rest: {
+    x: 0,
+    y: 0,
+    opacity: 0,
+    transition: {
+      duration: 0.45,
+      ease: "easeOut" as const,
+    },
+  },
+  raised: {
+    x: 6,
+    y: 6,
+    opacity: 0.3,
+    transition: {
+      duration: 0.4,
+      delay: 0.05,
+      ease: "easeOut" as const,
+    },
+  },
+  pressed: {
+    x: 8,
+    y: 8,
+    opacity: 0.4,
+    transition: {
+      duration: 0.18,
+      ease: "easeOut" as const,
+    },
+  },
 }
 
 interface PaperFoldProps {
   href: string
 }
 
-export function PaperFold({ href }: PaperFoldProps) {
+export function PaperFold({
+  href,
+}: PaperFoldProps) {
   return (
     <MotionLink
       href={href}

@@ -1,6 +1,10 @@
-import type { MDXComponents } from "mdx/types"
+import type {
+  MDXComponents,
+} from "mdx/types"
 
-import { MdxPre } from "@/components/mdx-pre"
+import {
+  MdxPre,
+} from "@/components/mdx-pre"
 
 const components: MDXComponents = {
   pre: MdxPre,

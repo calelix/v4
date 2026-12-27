@@ -1,6 +1,10 @@
-import type { Metadata } from "next"
+import type {
+  Metadata,
+} from "next"
 
-import { HomeLink } from "@/components/home-link"
+import {
+  HomeLink,
+} from "@/components/home-link"
 
 export const metadata: Metadata = {
   title: "404 | JGPARK",

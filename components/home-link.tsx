@@ -1,12 +1,20 @@
-import type { ComponentProps } from "react"
+import type {
+  ComponentProps,
+} from "react"
 
 import Link from "next/link"
 
-import { cn } from "@/lib/utils"
+import {
+  cn,
+} from "@/lib/utils"
 
 interface HomeLinkProps extends Omit<ComponentProps<typeof Link>, "href"> {}
 
-export function HomeLink({ children = "집으로", className, ...props }: HomeLinkProps) {
+export function HomeLink({
+  children = "집으로",
+  className,
+  ...props
+}: HomeLinkProps) {
   return (
     <Link
       {...props}

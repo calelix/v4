@@ -1,9 +1,13 @@
 import Image from "next/image"
 import Link from "next/link"
 
-import { RiArrowRightUpLine } from "@remixicon/react"
+import {
+  RiArrowRightUpLine,
+} from "@remixicon/react"
 
-import { cn } from "@/lib/utils"
+import {
+  cn,
+} from "@/lib/utils"
 
 export const metadata = {
   title: "JGPARK",

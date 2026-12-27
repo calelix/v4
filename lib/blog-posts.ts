@@ -1,12 +1,27 @@
-import type { ComponentType } from "react"
+import type {
+  ComponentType,
+} from "react"
 
-import { postModules, readPostSource } from "@/lib/blog-content"
+import {
+  postModules,
+  readPostSource,
+} from "@/lib/blog-content"
 
-import { parseBlogPostMetadata } from "./blog-post-metadata"
+import {
+  parseBlogPostMetadata,
+} from "./blog-post-metadata"
 
-type Heading = { id: string; title: string }
-export type BlogChapter = Heading & { sections: Heading[] }
-export type BlogPostModule = { default: ComponentType; __blogOutline: BlogChapter[] }
+type Heading = {
+  id: string
+  title: string
+}
+export type BlogChapter = Heading & {
+  sections: Heading[]
+}
+export type BlogPostModule = {
+  default: ComponentType
+  __blogOutline: BlogChapter[]
+}
 
 export const blogCategories = [
   {
@@ -30,30 +45,9 @@ type BlogCategoryDefinition = (typeof blogCategories)[number]
 
 export type BlogCategory = Awaited<ReturnType<typeof loadBlogCategory>>
 
-async function loadBlogCategory(category: BlogCategoryDefinition) {
-  const prefix = `./${category.slug}/`
-  const posts = await Promise.all(
-    Object.keys(postModules)
-      .filter((path) => path.startsWith(prefix))
-      .map(async (path) => {
-        const filename = path.slice(prefix.length)
-        const source = await readPostSource(category.slug, filename)
-        const metadata = parseBlogPostMetadata(source, path)
-        if (!metadata) {
-          return
-        }
-
-        return { slug: filename.slice(0, -".mdx".length), ...metadata }
-      })
-  )
-
-  const published = posts.filter((post) => post !== undefined)
-  published.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug))
-  return { ...category, posts: published }
-}
-
 export async function getBlogCategory(slug: string) {
   const category = blogCategories.find((entry) => entry.slug === slug)
+
   if (category) {
     return loadBlogCategory(category)
   }
@@ -65,4 +59,34 @@ export async function getBlogCategories() {
 
 export async function getBlogPost(category: string, slug: string) {
   return postModules[`./${category}/${slug}.mdx`]()
+}
+
+async function loadBlogCategory(category: BlogCategoryDefinition) {
+  const prefix = `./${category.slug}/`
+  const posts = await Promise.all(
+    Object.keys(postModules)
+      .filter((path) => path.startsWith(prefix))
+      .map(async (path) => {
+        const filename = path.slice(prefix.length)
+        const source = await readPostSource(category.slug, filename)
+        const metadata = parseBlogPostMetadata(source, path)
+
+        if (!metadata) {
+          return
+        }
+
+        return {
+          slug: filename.slice(0, -".mdx".length),
+          ...metadata,
+        }
+      })
+  )
+
+  const published = posts.filter((post) => post !== undefined)
+  published.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug))
+
+  return {
+    ...category,
+    posts: published,
+  }
 }

@@ -1,10 +1,22 @@
-import type { Metadata } from "next"
+import type {
+  Metadata,
+} from "next"
 import Link from "next/link"
 
-import { ParentLink } from "@/components/parent-link"
-import { formatBlogPublicationDate, selectRecentBlogPosts } from "@/lib/blog-post-list"
-import { getBlogCategories } from "@/lib/blog-posts"
-import { blogCategoryHref, blogPostHref } from "@/lib/blog-slug"
+import {
+  ParentLink,
+} from "@/components/parent-link"
+import {
+  formatBlogPublicationDate,
+  selectRecentBlogPosts,
+} from "@/lib/blog-post-list"
+import {
+  getBlogCategories,
+} from "@/lib/blog-posts"
+import {
+  blogCategoryHref,
+  blogPostHref,
+} from "@/lib/blog-slug"
 
 export const metadata: Metadata = {
   title: "서재 | JGPARK",
@@ -39,7 +51,9 @@ export default async function BlogPage() {
                       <h3
                         data-list-title
                         className="font-emphasis text-base font-semibold wrap-anywhere break-keep"
-                        style={{ color: "inherit" }}
+                        style={{
+                          color: "inherit",
+                        }}
                       >
                         {post.title}
                       </h3>
