@@ -53,8 +53,13 @@
   @apply text-secondary-foreground;
 }
 
+h1.font-emphasis,
 .dark :is(h1, h2, h3, h4):not(:where(.typeset-docs *)) {
   font-weight: 600;
+}
+
+@utility photo-thumbnail {
+  border-radius: 0.25rem;
 }
 
 @utility site-link {

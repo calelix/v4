@@ -4,19 +4,54 @@ import nextTs from "eslint-config-next/typescript";
 import stylistic from "@stylistic/eslint-plugin";
 import css from "@eslint/css";
 import { tailwind4 } from "tailwind-csstree";
+
 import local from "./eslint/index.mjs";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
-    files: ["e2e/**/*.e2e.ts"],
-    rules: { "@typescript-eslint/no-floating-promises": "error" },
+    files: ["{app,components,hooks,lib,e2e}/**/*.{ts,tsx}"],
+    rules: {
+      "@typescript-eslint/no-floating-promises": ["error", { ignoreVoid: false }],
+      "@typescript-eslint/no-misused-promises": "error",
+    },
   },
   {
     files: ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
     plugins: { local },
-    rules: { curly: ["error", "all"], "local/jsx-return-parens": "error", "local/switch-case-braces": "error" },
+    rules: {
+      curly: ["error", "all"],
+      "local/jsx-return-parens": "error",
+      "local/switch-case-braces": "error",
+      "import/order": ["error", {
+        groups: ["builtin", "external", "internal", "parent", ["sibling", "index"]],
+        pathGroups: [
+          { pattern: "{react,react/**,react-dom,react-dom/**}", group: "external", position: "before" },
+          { pattern: "{next,next/**}", group: "external", position: "before" },
+          { pattern: "@/**", group: "internal" },
+        ],
+        pathGroupsExcludedImportTypes: ["builtin"],
+        distinctGroup: true,
+        "newlines-between": "always",
+      }],
+    },
+  },
+  {
+    files: ["app/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "JSXAttribute[name.name='style']",
+          message: "Use CSS classes instead of inline styles.",
+        },
+        {
+          selector: "CallExpression[callee.property.name='setAttribute'][arguments.0.value='style']",
+          message: "Use CSS classes instead of setting an inline style attribute.",
+        },
+      ],
+    },
   },
   {
     files: ["app/**/*.tsx", "components/**/*.tsx", "mdx-components.tsx"],
@@ -28,8 +63,6 @@ const eslintConfig = defineConfig([
       "local/no-inline-event-handlers": "error",
       "local/no-nested-components": "error",
       "local/no-nested-props-destructuring": "error",
-      "local/react-import-first": "error",
-      "local/react-import-group-spacing": "error",
       "local/type-import-first": "error",
       "local/tailwind-duration": "error",
       "local/tailwind-font-size": "error",
@@ -69,7 +102,7 @@ const eslintConfig = defineConfig([
     "docs/**",
     "dist/**",
     "coverage/**",
-    "app/styles/vendor/**/*.css",
+    "app/_internal/styles/vendor/**/*.css",
     "components/ui/**",
     // Default ignores of eslint-config-next:
     "**/.next/**",

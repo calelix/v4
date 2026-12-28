@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs"
 
 import { tailwindRule } from "../utils/tailwind.mjs"
 
-const theme = readFileSync(new URL("../../app/globals.css", import.meta.url), "utf8")
+const theme = readFileSync(new URL("../../app/_internal/globals.css", import.meta.url), "utf8")
 const colors = new Set([
   "transparent",
   "current",

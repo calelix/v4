@@ -1,4 +1,4 @@
-app/styles/vendor/**/*.css
+app/_internal/styles/vendor/**/*.css
 components/ui/**
 /.agents/
 dist/
