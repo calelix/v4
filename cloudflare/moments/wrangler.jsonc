@@ -46,8 +46,8 @@
       "d1_databases": [
         {
           "binding": "DB",
-          "database_name": "moments-v2",
-          "database_id": "12705c38-d377-4a1e-b16e-124e0243cdb8",
+          "database_name": "moments-gallery-prod",
+          "database_id": "aaba2450-d8f2-43e8-8cc4-d8779aaaf7bb",
         },
       ],
       "queues": {
