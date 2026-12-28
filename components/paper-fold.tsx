@@ -1,11 +1,12 @@
 "use client"
 
-import "@/app/styles/fold.css"
+import "@/app/_internal/styles/fold.css"
+
+import Link from "next/link"
 
 import {
   motion,
 } from "motion/react"
-import Link from "next/link"
 
 const MotionLink = motion.create(Link)
 

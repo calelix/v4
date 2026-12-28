@@ -5,6 +5,7 @@ import {
 import type {
   NextConfig,
 } from "next"
+
 import createMDX from "@next/mdx"
 
 const worker = URL.parse(process.env.MOMENTS_API_URL ?? "")

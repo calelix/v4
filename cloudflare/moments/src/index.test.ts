@@ -20,7 +20,8 @@ import {
   syncRecord,
 } from "./sync"
 
-vi.mock("./feed", () => ({
+vi.mock("./feed", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./feed")>()),
   readFeed: vi.fn(),
   visiblePhoto: vi.fn(),
 }))
@@ -103,7 +104,7 @@ afterEach(() => {
 
 describe("worker.fetch routing", () => {
   it("requires bearer authorization in development", async () => {
-    const response = await setup("development").request("/api/moments/v2/posts")
+    const response = await setup("development").request("/api/moments/posts")
 
     expect(response.status).toBe(401)
     expect(response.headers.get("WWW-Authenticate")).toBe("Bearer")
@@ -124,7 +125,7 @@ describe("worker.fetch routing", () => {
     }
 
     const env = setup("development").env
-    const request = new Request("https://example.com/api/moments/v2/posts", {
+    const request = new Request("https://example.com/api/moments/posts", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -141,7 +142,7 @@ describe("worker.fetch routing", () => {
   })
 
   it("returns a no-store 503 in an unsupported environment", async () => {
-    const response = await setup("preview" as Cloudflare.ProductionEnv["ENVIRONMENT"]).request("/api/moments/v2/posts")
+    const response = await setup("preview" as Cloudflare.ProductionEnv["ENVIRONMENT"]).request("/api/moments/posts")
 
     expect(response.status).toBe(503)
     expect(response.headers.get("Cache-Control")).toBe("no-store")
@@ -149,24 +150,37 @@ describe("worker.fetch routing", () => {
   })
 
   it("rejects unsupported methods in production", async () => {
-    const response = await setup().request("/api/moments/v2/posts", "POST")
+    const response = await setup().request("/api/moments/posts", "POST")
 
     expect(response.status).toBe(405)
     expect(response.headers.get("Allow")).toBe("GET, HEAD")
     expect(readFeed).not.toHaveBeenCalled()
   })
 
-  it("returns 404 outside the feed and image routes", async () => {
-    const response = await setup().request("/api/moments/v1/posts")
+  it.each([
+    "/api/moments/v1/posts",
+    "/api/moments/v1/grid",
+    "/api/moments/unknown",
+    "/api/moments/v2/unknown",
+    "/api/moments/posts/extra",
+    "/api/moments/v2/grid/extra",
+  ])("returns 404 without accessing feed or image data for %s", async (path) => {
+    vi.mocked(readFeed).mockResolvedValue(new Response())
+    const response = await setup().request(path)
 
     expect(response.status).toBe(404)
     expect(readFeed).not.toHaveBeenCalled()
     expect(visiblePhoto).not.toHaveBeenCalled()
   })
 
-  it.each(["GET", "HEAD"])("preserves feed status and headers for %s", async (method) => {
+  it.each([
+    ["GET", "/api/moments/posts"],
+    ["GET", "/api/moments/v2/posts"],
+    ["HEAD", "/api/moments/grid"],
+    ["HEAD", "/api/moments/v2/grid"],
+  ])("preserves feed status and headers for %s %s", async (method, feedPath) => {
     const context = setup()
-    const path = "/api/moments/v2/grid?cursor=invalid"
+    const path = feedPath + "?cursor=invalid"
     const payload = {
       error: "Invalid cursor",
     }

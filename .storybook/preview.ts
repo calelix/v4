@@ -5,10 +5,10 @@ import {
   definePreview,
 } from "@storybook/nextjs-vite"
 
-import "../app/globals.css"
+import "../app/_internal/globals.css"
 import {
   fontVariableClasses,
-} from "@/app/fonts"
+} from "@/app/_internal/fonts"
 
 const withPreviewTheme = withThemeByClassName({
   themes: {

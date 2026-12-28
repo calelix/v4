@@ -8,8 +8,6 @@ import noNestedComponents from "./rules/no-nested-components.mjs"
 import noNestedPropsDestructuring from "./rules/no-nested-props-destructuring.mjs"
 import preferNamedCondition from "./rules/prefer-named-condition.mjs"
 import publicFunctionsFirst from "./rules/public-functions-first.mjs"
-import reactImportFirst from "./rules/react-import-first.mjs"
-import reactImportGroupSpacing from "./rules/react-import-group-spacing.mjs"
 import switchCaseBraces from "./rules/switch-case-braces.mjs"
 import typeImportFirst from "./rules/type-import-first.mjs"
 import tailwindDuration from "./rules/tailwind-duration.mjs"
@@ -31,8 +29,6 @@ const local = {
     "no-nested-props-destructuring": noNestedPropsDestructuring,
     "prefer-named-condition": preferNamedCondition,
     "public-functions-first": publicFunctionsFirst,
-    "react-import-first": reactImportFirst,
-    "react-import-group-spacing": reactImportGroupSpacing,
     "switch-case-braces": switchCaseBraces,
     "type-import-first": typeImportFirst,
     "tailwind-duration": tailwindDuration,

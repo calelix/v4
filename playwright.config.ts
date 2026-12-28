@@ -26,9 +26,12 @@ export default defineConfig({
     trace: process.env.CI ? "on-first-retry" : "off",
   },
   webServer: {
-    command: "pnpm build && pnpm start --hostname 127.0.0.1 --port 3100",
+    command:
+      "pnpm build && node --import ./e2e/fixtures/moments-worker.ts ./node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100",
     env: {
       E2E_FIXTURES: "1",
+      MOMENTS_API_URL: "https://moments.test",
+      MOMENTS_API_TOKEN: "",
       NEXT_DIST_DIR: ".next-e2e",
     },
     url: baseURL,

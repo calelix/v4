@@ -50,10 +50,7 @@ export default async function BlogPage() {
                     >
                       <h3
                         data-list-title
-                        className="font-emphasis text-base font-semibold wrap-anywhere break-keep"
-                        style={{
-                          color: "inherit",
-                        }}
+                        className="font-emphasis text-base font-semibold wrap-anywhere break-keep text-inherit!"
                       >
                         {post.title}
                       </h3>

@@ -17,8 +17,10 @@ import {
 const origin = "https://moments.example"
 const token = "smoke-test-token"
 
-const posts = "/api/moments/v2/posts"
-const grid = "/api/moments/v2/grid"
+const posts = "/api/moments/posts"
+const grid = "/api/moments/grid"
+const v2Posts = "/api/moments/v2/posts"
+const v2Grid = "/api/moments/v2/grid"
 
 const photo = {
   key: "20240101-000000/a b.jpg",
@@ -105,6 +107,10 @@ it("checks denied and authorized requests in development and checks only the fir
     ["HEAD " + image + auth, 200, imageHeaders],
     ["GET " + grid, 401],
     feed("GET " + grid + auth, photo),
+    ["GET " + v2Posts, 401],
+    feed("GET " + v2Posts + auth, photo),
+    ["GET " + v2Grid, 401],
+    feed("GET " + v2Grid + auth, photo),
   ])
 
   expect(result.stderr).toBe("")
@@ -130,22 +136,36 @@ it("exits with an error when development allows anonymous image access", () => {
   expect(result.stderr).toContain("인증되지 않은 이미지 요청을 차단해야 합니다.")
 })
 
-it("checks both production feeds without authorization and uses the grid image when posts are empty", () => {
+it("checks both production API paths for each feed and uses the grid image when posts are empty", () => {
   const result = runSmoke("production", token, [
     feed("GET " + posts),
     feed("GET " + grid, photo),
     ["HEAD " + image, 200, imageHeaders],
+    feed("GET " + v2Posts),
+    feed("GET " + v2Grid, photo),
   ])
 
   expect(result.stderr).toBe("")
   expect(result.status).toBe(0)
 })
 
-it("succeeds without an image request when both feeds are empty", () => {
-  const result = runSmoke("production", undefined, [feed("GET " + posts), feed("GET " + grid)])
+it("succeeds without an image request when all feed responses are empty", () => {
+  const result = runSmoke("production", undefined, [
+    feed("GET " + posts),
+    feed("GET " + grid),
+    feed("GET " + v2Posts),
+    feed("GET " + v2Grid),
+  ])
 
   expect(result.stderr).toBe("")
   expect(result.status).toBe(0)
+})
+
+it("exits with an error when the v2 feed is missing", () => {
+  const result = runSmoke("production", undefined, [feed("GET " + posts), feed("GET " + grid), ["GET " + v2Posts, 404]])
+
+  expect(result.status).toBe(1)
+  expect(result.stderr).toContain("Moments Worker 검증 실패. v2 posts 목록 응답이 필요합니다.")
 })
 
 it("fails before requesting either feed when the development token is missing", () => {

@@ -25,13 +25,23 @@ interface Cursor extends SortKey {
   direction: Direction
 }
 
-const feedPrefix = "/api/moments/v2/"
+export function feedKindForPath(path: string): FeedKind | undefined {
+  switch (path) {
+    case "/api/moments/posts":
+    case "/api/moments/v2/posts": {
+      return "posts"
+    }
+    case "/api/moments/grid":
+    case "/api/moments/v2/grid": {
+      return "grid"
+    }
+  }
+}
 
 export async function readFeed(db: D1Database, url: URL): Promise<Response> {
-  const kind = url.pathname.slice(feedPrefix.length)
-  const isFeedKind = kind === "posts" || kind === "grid"
+  const kind = feedKindForPath(url.pathname)
 
-  if (!url.pathname.startsWith(feedPrefix) || !isFeedKind) {
+  if (!kind) {
     return respondError(404, "Feed not found")
   }
 
