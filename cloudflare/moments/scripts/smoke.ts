@@ -15,9 +15,14 @@ async function main() {
   const config = getConfig()
   let checkedImage = false
 
-  for (const view of ["posts", "grid"]) {
-    const path = "/api/moments/v2/" + view
+  const feedRoutes = [
+    ["posts", "/api/moments/posts"],
+    ["grid", "/api/moments/grid"],
+    ["v2 posts", "/api/moments/v2/posts"],
+    ["v2 grid", "/api/moments/v2/grid"],
+  ]
 
+  for (const [view, path] of feedRoutes) {
     if (config.environment === "development") {
       const denied = await request(config.base, path)
       assert.equal(denied.status, 401, view + " 목록에 인증되지 않은 접근을 차단해야 합니다.")

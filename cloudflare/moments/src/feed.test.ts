@@ -44,7 +44,7 @@ afterEach(() => {
 })
 
 function requestFeed(path: string, params?: Record<string, string>) {
-  const url = new URL(path, "https://example.com/api/moments/v2/")
+  const url = new URL(path, "https://example.com/api/moments/")
 
   if (params) {
     url.search = new URLSearchParams(params).toString()
@@ -78,6 +78,33 @@ function saveMoment(moment: string, photos: RecordData["photos"], date = publish
 }
 
 describe("readFeed", () => {
+  const secondPhoto = `${firstMoment}/b.jpg`
+
+  it.each([
+    ["posts", [firstMoment]],
+    ["grid", [firstPhoto, secondPhoto]],
+  ] as const)("serves the same %s feed on both API paths", async (kind, expectedKeys) => {
+    await saveMoment(firstMoment, [
+      {
+        key: firstPhoto,
+        etag: "photo-a",
+      },
+      {
+        key: secondPhoto,
+        etag: "photo-b",
+      },
+    ])
+    const unversioned = await requestFeed(kind)
+    const v2 = await requestFeed("v2/" + kind)
+
+    expect(unversioned.status).toBe(200)
+    expect(v2.status).toBe(200)
+    expect(v2.headers.get("Cache-Control")).toBe(unversioned.headers.get("Cache-Control"))
+    const expected = await unversioned.json<FeedBody>()
+    expect(keys(expected.items)).toEqual(expectedKeys)
+    expect(await v2.json()).toEqual(expected)
+  })
+
   it("pages posts in both directions when publication timestamps tie", async () => {
     const moments = Array.from(
       {

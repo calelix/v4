@@ -1,4 +1,5 @@
 import {
+  feedKindForPath,
   readFeed,
   visiblePhoto,
 } from "./feed"
@@ -125,9 +126,8 @@ async function handleFetch(request: Request, env: WorkerEnv) {
   }
 
   const url = new URL(request.url)
-  const isFeedPath = url.pathname.startsWith("/api/moments/v2/")
 
-  if (isFeedPath) {
+  if (feedKindForPath(url.pathname)) {
     const response = await readFeed(env.DB, url)
 
     return isHead ? new Response(null, response) : response
