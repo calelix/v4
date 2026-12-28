@@ -1,0 +1,109 @@
+name: Deploy Moments Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cloudflare/moments/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/deploy-moments.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: moments-worker-deploy
+  cancel-in-progress: false
+
+env:
+  WRANGLER_HIDE_BANNER: "true"
+
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: moments-development
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26.15.0"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check Worker types
+        run: |
+          pnpm exec wrangler types --config cloudflare/moments/wrangler.jsonc cloudflare/moments/worker-configuration.d.ts
+          pnpm exec tsc -p cloudflare/moments/tsconfig.json
+      - run: pnpm lint cloudflare/moments
+      - name: Test Worker
+        run: pnpm test:run cloudflare/moments
+      - name: Validate Worker bundles
+        run: |
+          pnpm exec wrangler deploy --config cloudflare/moments/wrangler.jsonc --env development --dry-run
+          pnpm exec wrangler deploy --config cloudflare/moments/wrangler.jsonc --env production --dry-run
+      - name: Check deployment settings
+        run: |
+          for name in CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN MOMENTS_API_URL MOMENTS_API_TOKEN; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::$name is required"
+              exit 1
+            fi
+          done
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          MOMENTS_API_URL: ${{ vars.MOMENTS_API_URL }}
+          MOMENTS_API_TOKEN: ${{ secrets.MOMENTS_API_TOKEN }}
+      - name: Deploy development Worker
+        run: pnpm exec wrangler deploy --config cloudflare/moments/wrangler.jsonc --env development
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Verify development Worker
+        run: node cloudflare/moments/scripts/smoke.ts development
+        env:
+          MOMENTS_API_URL: ${{ vars.MOMENTS_API_URL }}
+          MOMENTS_API_TOKEN: ${{ secrets.MOMENTS_API_TOKEN }}
+
+  production:
+    needs: development
+    if: vars.MOMENTS_PRODUCTION_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: moments-production
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26.15.0"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check deployment settings
+        run: |
+          for name in CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN MOMENTS_API_URL; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::$name is required"
+              exit 1
+            fi
+          done
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          MOMENTS_API_URL: ${{ vars.MOMENTS_API_URL }}
+      - name: Deploy production Worker
+        run: pnpm exec wrangler deploy --config cloudflare/moments/wrangler.jsonc --env production
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Verify production Worker
+        run: node cloudflare/moments/scripts/smoke.ts production
+        env:
+          MOMENTS_API_URL: ${{ vars.MOMENTS_API_URL }}
