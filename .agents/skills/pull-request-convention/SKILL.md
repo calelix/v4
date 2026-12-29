@@ -14,7 +14,7 @@ Draft and review using read-only operations. Perform remote changes only when au
 ## Quick Reference
 
 - [Pull request title](rules/pull-request-title.md) covers the English title format and permitted types.
-- [Pull request description](rules/pull-request-description.md) uses the repository template when present. Otherwise, include **Summary** and **How did you test this change?**
+- [Pull request description](rules/pull-request-description.md) defines the required sections and summary format.
 - [Verification](rules/verification.md) covers observed outcomes, evidence, and material risks.
 
 ## Inspect the change
@@ -32,4 +32,4 @@ For a local draft before committing, inspect the relevant staged, unstaged, and 
 
 ## Review
 
-Check the title against the title rule and the description against the inspected change. Compare the reported test results with the available evidence. Report important discrepancies without asserting that unverified checks passed. When the change evolves, update the description to reflect the final diff and verification results, subject to the user's authorization.
+Check the title against the title rule and the description against the required format and inspected change. Compare the reported test results with the available evidence. Report important discrepancies without asserting that unverified checks passed. When the change evolves, update the description to reflect the final diff and verification results, subject to the user's authorization.
