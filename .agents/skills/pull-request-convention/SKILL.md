@@ -7,7 +7,7 @@ description: Write or review pull request titles and descriptions for this repos
 
 ## When to Apply
 
-Use this skill when drafting or reviewing a pull request. Keep each pull request focused on one objective. Exclude unrelated refactoring, formatting, and renaming.
+Use this skill when drafting or reviewing a pull request. Write the title, headings, and body in English. Keep each pull request focused on one objective. Exclude unrelated refactoring, formatting, and renaming.
 
 Draft and review using read-only operations. Perform remote changes only when authorized by the user's request. Authorization to create a pull request does not authorize merging it or deleting a branch.
 
@@ -32,4 +32,4 @@ For a local draft before committing, inspect the relevant staged, unstaged, and 
 
 ## Review
 
-Check the title against the title rule and the description against the inspected change. Compare the reported test results with the available evidence. Report important discrepancies without asserting that unverified checks passed.
+Check the title against the title rule and the description against the inspected change. Compare the reported test results with the available evidence. Report important discrepancies without asserting that unverified checks passed. When the change evolves, update the description to reflect the final diff and verification results, subject to the user's authorization.

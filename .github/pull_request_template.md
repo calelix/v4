@@ -1,7 +1,7 @@
 ## Summary
 
-<!-- Explain the change and its motivation. -->
+<!-- Write the title and body in English. Describe the problem and the resulting behavior. -->
 
 ## How did you test this change?
 
-<!-- Describe how you checked the change and what you observed. -->
+<!-- Describe relevant checks, observed results, and remaining risks. -->
