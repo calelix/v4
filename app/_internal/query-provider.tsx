@@ -10,7 +10,7 @@ import {
   QueryClientProvider,
 } from "@tanstack/react-query"
 
-let browserClient: QueryClient | undefined
+let browserQueryClient: QueryClient | undefined
 
 interface QueryProviderProps {
   children: ReactNode
@@ -19,17 +19,25 @@ interface QueryProviderProps {
 export function QueryProvider({
   children,
 }: QueryProviderProps) {
+  const queryClient = getQueryClient()
+
   return (
-    <QueryClientProvider client={getQueryClient()}>{children}</QueryClientProvider>
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   )
+}
+
+function makeQueryClient() {
+  return new QueryClient()
 }
 
 function getQueryClient() {
   if (environmentManager.isServer()) {
-    return new QueryClient()
+    return makeQueryClient()
   }
 
-  browserClient ??= new QueryClient()
+  if (!browserQueryClient) {
+    browserQueryClient = makeQueryClient()
+  }
 
-  return browserClient
+  return browserQueryClient
 }
