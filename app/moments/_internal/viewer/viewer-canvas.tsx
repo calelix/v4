@@ -66,7 +66,7 @@ export function ViewerCanvas({
             key={image.src}
             aria-hidden={!isSelected}
             className={cn(
-              "absolute inset-0 motion-safe:transition-opacity motion-safe:duration-200 motion-safe:ease-in-out",
+              "absolute inset-0 motion-safe:transition-opacity motion-safe:duration-100 motion-safe:ease-in-out",
               isVisible ? "opacity-100 starting:opacity-0" : "pointer-events-none opacity-0"
             )}
           >

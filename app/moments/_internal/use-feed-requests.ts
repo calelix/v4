@@ -8,12 +8,14 @@ import {
 } from "react"
 
 import {
+  type Query,
   useQueryClient,
 } from "@tanstack/react-query"
 
 import {
   feedPageQuery,
   feedQueryScope,
+  matchesFeedPage,
 } from "./feed/feed-page-query"
 import {
   feedQueries,
@@ -64,11 +66,12 @@ export function useFeedRequests(
   })
 
   const beginOperation = useCallback(
-    (next: FeedOperation) => {
+    (next: FeedOperation, keep?: (query: Query) => boolean) => {
       operation.current = next
       client
         .cancelQueries({
           queryKey: feedQueryScope(scope),
+          predicate: (query) => !keep?.(query),
         })
         .catch(console.error)
 
@@ -85,10 +88,21 @@ export function useFeedRequests(
     }
   }, [beginOperation])
 
+  const prefetchView = useCallback(
+    (view: MomentView, params: URLSearchParams) => {
+      client.query(feedPageQuery(scope, view, params, true)).catch(() => undefined)
+    },
+    [client, scope]
+  )
+
   const replaceFeed = async (request: ReplacementRequest) => {
     cancelScrollToTop()
 
-    const replacement = beginOperation({})
+    const allowCachedPage = request.kind === "switch"
+    const replacement = beginOperation(
+      {},
+      allowCachedPage ? matchesFeedPage(scope, request.view, request.params) : undefined
+    )
     const hasPage = Boolean(feedRef.current.page)
     setActivity((current) => ({
       loading: true,
@@ -103,7 +117,8 @@ export function useFeedRequests(
 
     try {
       for (const params of feedQueries(request.view, request.params)) {
-        const page = await client.fetchQuery(feedPageQuery(scope, request.view, params)).catch(() => undefined)
+        const query = feedPageQuery(scope, request.view, params, allowCachedPage)
+        const page = await client.query(query).catch(() => undefined)
 
         if (operation.current !== replacement || page === undefined) {
           break
@@ -172,7 +187,7 @@ export function useFeedRequests(
         cursor,
       })
       const application = client
-        .fetchQuery(feedPageQuery(scope, view, params))
+        .query(feedPageQuery(scope, view, params))
         .catch(() => null)
         .then((added) => {
           if (operation.current !== current || !added) {
@@ -239,6 +254,7 @@ export function useFeedRequests(
 
   return {
     ...activity,
+    prefetchView,
     replaceFeed,
     loadMore,
     restoreCurrentPage,

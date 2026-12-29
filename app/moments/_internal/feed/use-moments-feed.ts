@@ -1,5 +1,7 @@
 import {
   useCallback,
+  useEffect,
+  useEffectEvent,
   useRef,
   useState,
 } from "react"
@@ -46,6 +48,7 @@ export function useMomentsFeed({
   const feedRef = useRef(feed)
   const {
     page,
+    view,
   } = feed
 
   const updateFeed = useCallback((nextFeed: Feed) => {
@@ -117,10 +120,50 @@ export function useMomentsFeed({
     loading,
     failure,
     pageLoads,
+    prefetchView,
     replaceFeed,
     loadMore,
     dismissFailure,
   } = requests
+
+  const switchLocation = () => {
+    const anchor = firstVisible()
+    const item = feedRef.current.page?.items.find((entry) => entry.key === anchor?.key)
+    const params = item
+      ? new URLSearchParams({
+          moment: item.moment,
+        })
+      : new URLSearchParams()
+
+    return {
+      anchor,
+      params,
+    }
+  }
+  const readSwitchParams = useEffectEvent(() => switchLocation().params)
+  const canPrefetchView =
+    Boolean(page) &&
+    !loading &&
+    !failure &&
+    !viewer.selection
+
+  useEffect(() => {
+    if (!canPrefetchView) {
+      return
+    }
+
+    const alternateView = view === "grid" ? "essay" : "grid"
+    const prefetchAlternateView = () => {
+      prefetchView(alternateView, readSwitchParams())
+    }
+
+    prefetchAlternateView()
+    window.addEventListener("scrollend", prefetchAlternateView)
+
+    return () => {
+      window.removeEventListener("scrollend", prefetchAlternateView)
+    }
+  }, [canPrefetchView, prefetchView, view])
 
   const switchView = (nextView: MomentView) => {
     if (loading) {
@@ -142,13 +185,10 @@ export function useMomentsFeed({
       commitFeed(nextView, null)
     }
 
-    const anchor = firstVisible()
-    const item = currentPage?.items.find((entry) => entry.key === anchor?.key)
-    const params = new URLSearchParams()
-
-    if (item) {
-      params.set("moment", item.moment)
-    }
+    const {
+      anchor,
+      params,
+    } = switchLocation()
 
     replaceFeed({
       kind: "switch",

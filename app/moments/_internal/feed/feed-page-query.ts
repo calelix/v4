@@ -1,4 +1,6 @@
 import {
+  type Query,
+  matchQuery,
   queryOptions,
 } from "@tanstack/react-query"
 
@@ -13,17 +15,32 @@ import {
 } from "./feed-contract"
 
 const feedRequestTimeoutMs = 10_000
+const switchFeedStaleMs = 30_000
+const switchFeedGcMs = 60_000
 
 export function feedQueryScope(scope: string) {
   return ["moments", "feed", scope] as const
 }
 
-export function feedPageQuery(scope: string, view: MomentView, params: URLSearchParams) {
+export function matchesFeedPage(scope: string, view: MomentView, params: URLSearchParams) {
+  const queryKey = feedPageKey(scope, feedPath(view, params))
+
+  return (query: Query) =>
+    matchQuery(
+      {
+        queryKey,
+        exact: true,
+      },
+      query
+    )
+}
+
+export function feedPageQuery(scope: string, view: MomentView, params: URLSearchParams, reuseForSwitch = false) {
   const hasAnchor = params.has("moment") || params.has("photo")
   const url = feedPath(view, params)
 
   return queryOptions({
-    queryKey: [...feedQueryScope(scope), url] as const,
+    queryKey: feedPageKey(scope, url),
     queryFn: async ({
       signal,
     }): Promise<FeedPage | null> => {
@@ -62,7 +79,11 @@ export function feedPageQuery(scope: string, view: MomentView, params: URLSearch
     },
     networkMode: "always",
     retry: false,
-    staleTime: 0,
-    gcTime: 0,
+    staleTime: (query) => (reuseForSwitch && query.state.data ? switchFeedStaleMs : 0),
+    gcTime: reuseForSwitch ? switchFeedGcMs : 0,
   })
+}
+
+function feedPageKey(scope: string, url: string) {
+  return [...feedQueryScope(scope), url] as const
 }
