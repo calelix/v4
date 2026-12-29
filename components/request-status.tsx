@@ -5,9 +5,7 @@ import {
   Spinner,
 } from "@/components/ui/spinner"
 
-import type {
-  RequestState,
-} from "./photos"
+export type RequestState = "loading" | "error"
 
 interface RequestStatusProps {
   status?: RequestState
