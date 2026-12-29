@@ -1,5 +1,6 @@
 import {
   type Locator,
+  type PlaywrightWorkerOptions,
   type Route,
   expect,
   test,
@@ -363,7 +364,7 @@ test.describe("모바일 사진 탐색", () => {
 
   test("사진을 터치해 열고 밀어서 다음 사진을 본 뒤 목록으로 돌아간다", async ({
     page,
-    context,
+    browserName,
   }) => {
     await page.goto(gridUrl)
     await page
@@ -379,41 +380,7 @@ test.describe("모바일 사진 탐색", () => {
       name: "사진 wave",
       exact: true,
     })
-    const box = await image.boundingBox()
-
-    if (!box) {
-      throw new Error("사진 영역을 찾을 수 없습니다")
-    }
-
-    const session = await context.newCDPSession(page)
-    const y = box.y + box.height / 2
-    const swipeEndSeconds = Date.now() / 1000
-    await session.send("Input.dispatchTouchEvent", {
-      type: "touchStart",
-      timestamp: swipeEndSeconds - 0.2,
-      touchPoints: [
-        {
-          x: box.x + box.width * 0.75,
-          y,
-        },
-      ],
-    })
-    await session.send("Input.dispatchTouchEvent", {
-      type: "touchMove",
-      timestamp: swipeEndSeconds - 0.1,
-      touchPoints: [
-        {
-          x: box.x + box.width * 0.25,
-          y,
-        },
-      ],
-    })
-    await session.send("Input.dispatchTouchEvent", {
-      type: "touchEnd",
-      timestamp: swipeEndSeconds,
-      touchPoints: [],
-    })
-    await session.detach()
+    await swipeLeft(image, browserName)
 
     await expect(page).toHaveURL(gridSunsetUrl)
     await expectDecodedPhoto(dialog, "사진 sunset", sunsetWidth)
@@ -433,6 +400,57 @@ test.describe("모바일 사진 탐색", () => {
     ).toBeInViewport()
   })
 })
+
+async function swipeLeft(image: Locator, browserName: PlaywrightWorkerOptions["browserName"]) {
+  const box = await image.boundingBox()
+
+  if (!box) {
+    throw new Error("사진 영역을 찾을 수 없습니다")
+  }
+
+  const y = box.y + box.height / 2
+
+  if (browserName === "chromium") {
+    const page = image.page()
+    const session = await page.context().newCDPSession(page)
+
+    try {
+      await session.send("Input.synthesizeScrollGesture", {
+        x: box.x + box.width * 0.75,
+        y,
+        xDistance: -box.width / 2,
+        gestureSourceType: "touch",
+        preventFling: true,
+      })
+    } finally {
+      await session.detach()
+    }
+
+    return
+  }
+
+  const pointer = {
+    pointerType: "touch",
+    pointerId: 1,
+    isPrimary: true,
+    clientY: y,
+  }
+  await image.dispatchEvent("pointerdown", {
+    ...pointer,
+    clientX: box.x + box.width * 0.75,
+    buttons: 1,
+  })
+  await image.dispatchEvent("pointermove", {
+    ...pointer,
+    clientX: box.x + box.width * 0.5,
+    buttons: 1,
+  })
+  await image.dispatchEvent("pointerup", {
+    ...pointer,
+    clientX: box.x + box.width * 0.25,
+    buttons: 0,
+  })
+}
 
 function isOlderGridRequest(url: URL) {
   return url.pathname === "/api/moments/grid" && url.searchParams.get("cursor") === "older"
