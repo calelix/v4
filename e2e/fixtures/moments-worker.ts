@@ -79,13 +79,13 @@ globalThis.fetch = async (input, init) => {
   const method = init?.method ?? (input instanceof Request ? input.method : "GET")
 
   if (method.toUpperCase() !== "GET") {
-    return errorResponse(405, "Method not allowed")
+    return errorResponse(405, "Method not allowed.")
   }
 
   const feed = feeds.get(url.pathname)
 
   if (!feed) {
-    return errorResponse(404, "Feed not found")
+    return errorResponse(404, "Feed not found.")
   }
 
   const moment = url.searchParams.get("moment")
@@ -108,7 +108,7 @@ globalThis.fetch = async (input, init) => {
       photo)
 
   if (invalidRequest) {
-    return errorResponse(400, "Invalid feed request")
+    return errorResponse(400, "Invalid feed request.")
   }
 
   let anchor
@@ -119,7 +119,7 @@ globalThis.fetch = async (input, init) => {
     anchor = feed.find((item) => item.moment === moment)
   }
   if ((moment || photo) && !anchor) {
-    return errorResponse(404, "Feed anchor not found")
+    return errorResponse(404, "Feed anchor not found.")
   }
 
   const anchorKey = anchor?.key ?? null

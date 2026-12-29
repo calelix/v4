@@ -108,7 +108,7 @@ describe("syncRecord", () => {
       get,
     } = setup()
 
-    await expect(syncRecord(env, "invalid")).rejects.toThrow("Invalid Moments record ID")
+    await expect(syncRecord(env, "invalid")).rejects.toThrow("Invalid Moments record ID.")
     expect(get).not.toHaveBeenCalled()
     expect(getRecord).not.toHaveBeenCalled()
   })
@@ -219,7 +219,7 @@ describe("syncRecord", () => {
     })
 
     if (repeated) {
-      await expect(syncRecord(env, id)).rejects.toThrow(`R2 objects changed repeatedly while syncing ${id}`)
+      await expect(syncRecord(env, id)).rejects.toThrow(`R2 objects changed repeatedly while syncing ${id}.`)
       expect(saveRecord).toHaveBeenCalledTimes(3)
       expect(vi.mocked(saveRecord).mock.lastCall?.[2].etag).toBe("markdown-etag-3")
     } else {

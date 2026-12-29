@@ -63,14 +63,14 @@ async function handleQueue(batch: MessageBatch<R2Event>, env: WorkerEnv) {
       const issues = await syncRecord(env, id)
 
       if (issues.length) {
-        console.warn("Moments record validation", id, issues)
+        console.warn("Moments record validation.", id, issues)
       }
 
       for (const message of messages) {
         message.ack()
       }
     } catch (error) {
-      console.error("Moments queue sync failed", id, error)
+      console.error("Moments queue sync failed.", id, error)
 
       for (const message of messages) {
         message.retry()
@@ -174,7 +174,7 @@ async function serveImage(
       return empty(404)
     }
   } catch (error) {
-    console.error("Moments image visibility query failed", key, error)
+    console.error("Moments image visibility query failed.", key, error)
 
     return empty(503)
   }
@@ -199,7 +199,7 @@ async function serveImage(
       },
     })
   } catch (error) {
-    console.error("Moments R2 image lookup failed", key, error)
+    console.error("Moments R2 image lookup failed.", key, error)
 
     return empty(503)
   }

@@ -318,7 +318,7 @@ describe("readFeed", () => {
     })
     expect(response.status).toBe(404)
     expect(await response.json()).toEqual({
-      error: "Feed anchor not found",
+      error: "Feed anchor not found.",
     })
   })
 
@@ -329,7 +329,7 @@ describe("readFeed", () => {
       expect(response.status).toBe(404)
       expect(response.headers.get("Cache-Control")).toBe("no-store")
       expect(await response.json()).toEqual({
-        error: "Feed anchor not found",
+        error: "Feed anchor not found.",
       })
     }
   )
@@ -344,7 +344,7 @@ describe("readFeed", () => {
     expect(response.status).toBe(400)
     expect(response.headers.get("Cache-Control")).toBe("no-store")
     expect(await response.json()).toEqual({
-      error: "Invalid feed request",
+      error: "Invalid feed request.",
     })
   })
 
@@ -360,7 +360,7 @@ describe("readFeed", () => {
     })
     expect(response.status).toBe(400)
     expect(await response.json()).toEqual({
-      error: "Invalid cursor",
+      error: "Invalid cursor.",
     })
   })
 
@@ -368,13 +368,13 @@ describe("readFeed", () => {
     const response = await requestFeed("unknown")
     expect(response.status).toBe(404)
     expect(await response.json()).toEqual({
-      error: "Feed not found",
+      error: "Feed not found.",
     })
   })
 
   it("returns a no-store 503 when the database query fails", async () => {
     const prepare = vi.spyOn(database.db, "prepare").mockImplementationOnce(() => {
-      throw new Error("Database unavailable")
+      throw new Error("Database unavailable.")
     })
     const logError = vi.spyOn(console, "error").mockImplementation(() => {})
 
@@ -383,7 +383,7 @@ describe("readFeed", () => {
       expect(response.status).toBe(503)
       expect(response.headers.get("Cache-Control")).toBe("no-store")
       expect(await response.json()).toEqual({
-        error: "Feed unavailable",
+        error: "Feed unavailable.",
       })
     } finally {
       prepare.mockRestore()

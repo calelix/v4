@@ -50,7 +50,7 @@ jobs:
         run: |
           for name in CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN MOMENTS_API_URL MOMENTS_API_TOKEN; do
             if [[ -z "${!name}" ]]; then
-              echo "::error::$name is required"
+              echo "::error::$name is required."
               exit 1
             fi
           done
@@ -90,7 +90,7 @@ jobs:
         run: |
           for name in CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN MOMENTS_API_URL; do
             if [[ -z "${!name}" ]]; then
-              echo "::error::$name is required"
+              echo "::error::$name is required."
               exit 1
             fi
           done

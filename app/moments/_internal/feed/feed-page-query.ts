@@ -48,7 +48,7 @@ export function feedPageQuery(scope: string, view: MomentView, params: URLSearch
         }
 
         if (!response.ok) {
-          throw new Error(`Failed to fetch the moments feed from the API (HTTP ${response.status})`)
+          throw new Error(`Failed to fetch the moments feed from the API (HTTP ${response.status}).`)
         }
 
         const page: FeedPage = await response.json()
