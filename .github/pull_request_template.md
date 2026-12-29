@@ -1,33 +1,10 @@
-Complete What, Why, How, and Verification. The remaining sections are optional. Remove the prompts and any optional sections that do not apply.
+## Summary
 
-## What
-
-Describe the change.
-
-## Why
-
-Explain the problem or motivation.
-
-## How
-
-Summarize the approach and relevant decisions.
+<!-- Explain what changed and why. Link related issues inline and mention relevant non-goals. -->
 
 ## Verification
 
-Describe the observed behavior and how it was checked. Include relevant failures, material gaps, and remaining risks. Add steps or commands when useful for reproduction.
+<!-- Describe observed behavior and how it was checked. Include material failures, gaps, or risks. -->
 
-## Related Issues
-
-Link relevant issues.
-
-## Screenshots
-
-Include screenshots or recordings for visual changes.
-
-## Breaking Changes
-
-Describe compatibility impacts and any required migration.
-
-## Notes for Reviewers
-
-Highlight decisions or areas that need attention.
+<!-- Optional sections when relevant: Implementation, Screenshots, Breaking Changes,
+Before Merge (merge blockers), Deployment Notes (deployment prerequisites), Notes for Reviewers. -->

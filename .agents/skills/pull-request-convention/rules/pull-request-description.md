@@ -4,19 +4,19 @@ Reviewers need the final outcome and its motivation to assess the change.
 
 Use the repository's pull request template when present. Otherwise, use these required sections.
 
-- **What** describes the change.
-- **Why** explains the problem or motivation.
-- **How** summarizes the approach and relevant decisions.
+- **Summary** explains what changed and why, links related issues inline, and notes relevant non-goals.
 - **Verification** describes the observed behavior and how it was checked.
 
-Add these sections when relevant.
+Add sections only when relevant.
 
-- **Related Issues** links relevant issues.
+- **Implementation** explains decisions or tradeoffs reviewers need to understand.
 - **Screenshots** shows visual changes.
-- **Breaking Changes** describes compatibility impacts and required migration.
-- **Notes for Reviewers** highlights decisions or areas needing attention.
+- **Breaking Changes** describes compatibility impacts and migration requirements.
+- **Before Merge** lists unresolved merge blockers.
+- **Deployment Notes** covers prerequisites, migrations, deployment order, and rollback steps.
+- **Notes for Reviewers** asks concrete questions or identifies decisions needing review.
 
-Apply the [verification rule](verification.md) regardless of the template. Remove unused optional sections and template prompts.
+Keep merge blockers distinct from rollout prerequisites. Apply the [verification rule](verification.md) regardless of the template. Remove unused optional sections and template prompts.
 
 **Incorrect (a commit recap omits the purpose and outcome)**
 
@@ -24,22 +24,14 @@ Apply the [verification rule](verification.md) regardless of the template. Remov
 Updated the gallery. Fixed navigation.
 ```
 
-**Correct (the change, motivation, and approach are clear)**
+**Correct (the change, motivation, and evidence are clear)**
 
 The following example and verification results are hypothetical.
 
 ```markdown
-## What
+## Summary
 
-Gallery navigation retains the selected image when returning from its detail view.
-
-## Why
-
-Returning previously reset the selection to the first image.
-
-## How
-
-Store the selected image in the navigation state.
+Gallery navigation retains the selected image when returning from its detail view. Previously, returning reset the selection to the first image.
 
 ## Verification
 
