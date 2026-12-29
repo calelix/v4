@@ -1,10 +1,7 @@
 ## Summary
 
-<!-- Explain what changed and why. Link related issues inline and mention relevant non-goals. -->
+<!-- Explain the change and its motivation. -->
 
-## Verification
+## How did you test this change?
 
-<!-- Describe observed behavior and how it was checked. Include material failures, gaps, or risks. -->
-
-<!-- Optional sections when relevant: Implementation, Screenshots, Breaking Changes,
-Before Merge (merge blockers), Deployment Notes (deployment prerequisites), Notes for Reviewers. -->
+<!-- Describe how you checked the change and what you observed. -->
