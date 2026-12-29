@@ -26,7 +26,7 @@ import type {
 
 interface PreviewControls {
   warm: (photos: Photo[]) => void
-  show: (photos: Photo[], owner: HTMLButtonElement, delay: number) => void
+  show: (photos: Photo[], owner: HTMLButtonElement, delay: number, onReveal: () => void) => void
   hide: (owner?: HTMLButtonElement) => void
   follow: (owner: HTMLButtonElement, x: number, y: number) => void
 }

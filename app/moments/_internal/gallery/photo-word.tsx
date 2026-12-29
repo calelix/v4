@@ -19,6 +19,10 @@ import type {
   RegisterPhotoButton,
 } from "../viewer/use-photo-button-focus"
 
+import {
+  usePhotoIntent,
+} from "./use-photo-intent"
+
 const hoverPreviewDelayMs = 125
 
 interface PhotoWordProps {
@@ -35,6 +39,7 @@ export function PhotoWord({
   registerPhotoButton,
 }: PhotoWordProps) {
   const previewControls = use(EssayPreviewContext)
+  const intent = usePhotoIntent(photos[0].src)
   const attachButton = useCallback(
     (button: HTMLButtonElement | null) => {
       if (!button) {
@@ -55,18 +60,27 @@ export function PhotoWord({
 
   const handlePointerEnter = (event: PointerEvent<HTMLButtonElement>) => {
     if (event.pointerType === "mouse") {
-      previewControls?.show(photos, event.currentTarget, hoverPreviewDelayMs)
+      previewControls?.show(photos, event.currentTarget, hoverPreviewDelayMs, intent.preload)
     }
   }
   const handlePointerMove = (event: PointerEvent<HTMLButtonElement>) => {
+    intent.pointerHandlers.onPointerMove(event)
     previewControls?.follow(event.currentTarget, event.clientX, event.clientY)
   }
   const dismissPreview = (event: PointerEvent<HTMLButtonElement> | FocusEvent<HTMLButtonElement>) => {
     previewControls?.hide(event.currentTarget)
   }
+  const handlePointerLeave = (event: PointerEvent<HTMLButtonElement>) => {
+    intent.pointerHandlers.onPointerLeave()
+    dismissPreview(event)
+  }
+  const handleBlur = (event: FocusEvent<HTMLButtonElement>) => {
+    intent.onBlur()
+    dismissPreview(event)
+  }
   const handleFocus = (event: FocusEvent<HTMLButtonElement>) => {
     if (event.currentTarget.matches(":focus-visible")) {
-      previewControls?.show(photos, event.currentTarget, 0)
+      previewControls?.show(photos, event.currentTarget, 0, intent.preload)
     }
   }
   const handleClick = () => {
@@ -82,11 +96,12 @@ export function PhotoWord({
       aria-label={`${text} 사진 ${photos.length}장`}
       aria-haspopup="dialog"
       className="group inline h-auto rounded-xs border-0 p-0 align-baseline whitespace-normal text-brand select-auto [font:inherit] hover:no-underline focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring"
+      {...intent.pointerHandlers}
       onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
-      onPointerLeave={dismissPreview}
+      onPointerLeave={handlePointerLeave}
       onFocus={handleFocus}
-      onBlur={dismissPreview}
+      onBlur={handleBlur}
       onClick={handleClick}
     >
       <span className="underline decoration-current/42 decoration-1 underline-offset-3 group-hover:bg-brand/7 group-hover:decoration-current group-focus-visible:bg-brand/7 group-focus-visible:decoration-current">

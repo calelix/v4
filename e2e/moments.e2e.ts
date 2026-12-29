@@ -1,5 +1,7 @@
 import {
   type Locator,
+  type PlaywrightWorkerOptions,
+  type Route,
   expect,
   test,
 } from "@playwright/test"
@@ -163,28 +165,72 @@ test("사진 목록에서 연속으로 사진을 본 뒤 브라우저 뒤로 가
   ).toBeFocused()
 })
 
+test("스크롤한 글과 사진을 오가며 같은 순간을 확인한다", async ({
+  page,
+}) => {
+  await page.setViewportSize({
+    width: 1280,
+    height: 240,
+  })
+  await page.goto("/moments")
+  const trailText = page.getByRole("button", {
+    name: "숲길 사진 1장",
+    exact: true,
+  })
+  await trailText.scrollIntoViewIfNeeded()
+  await expect(trailText).toBeInViewport({
+    ratio: 0.5,
+  })
+
+  await page
+    .getByRole("button", {
+      name: "사진으로 보기",
+      exact: true,
+    })
+    .click()
+  await expect(page).toHaveURL(gridUrl)
+  const trailPhoto = page.getByRole("button", {
+    name: "사진 trail 크게 보기",
+    exact: true,
+  })
+  await expect(trailPhoto).toBeInViewport({
+    ratio: 0.5,
+  })
+  await expectDecodedPhoto(trailPhoto, "사진 trail")
+
+  await page
+    .getByRole("button", {
+      name: "글로 보기",
+      exact: true,
+    })
+    .click()
+  await expect(page).toHaveURL("/moments")
+  await expect(trailText).toBeInViewport({
+    ratio: 0.5,
+  })
+})
+
 test("사진 보기 전환에 실패하면 다시 시도해 사진을 볼 수 있다", async ({
   page,
 }) => {
-  await page.route(
-    (url) => url.pathname === "/api/moments/grid",
-    (route) =>
-      route.fulfill({
-        status: 503,
-        json: {
-          error: "Unable to load feed.",
-        },
-      }),
-    {
-      times: 1,
-    }
-  )
+  const replacement = Promise.withResolvers<Route>()
+  await page.route(isAnchoredGridRequest, replacement.resolve, {
+    times: 1,
+  })
   await page.goto("/moments")
   const gridButton = page.getByRole("button", {
     name: "사진으로 보기",
     exact: true,
   })
   await gridButton.click()
+  await (
+    await replacement.promise
+  ).fulfill({
+    status: 503,
+    json: {
+      error: "Unable to load feed.",
+    },
+  })
 
   const error = page.getByText("사진을 불러오지 못했습니다.", {
     exact: true,
@@ -211,12 +257,6 @@ test("사진 목록을 아래로 스크롤하면 이전 사진을 이어서 볼 
     width: 1280,
     height: 320,
   })
-  let requestedOlderPhotos = false
-  page.on("request", (request) => {
-    if (isOlderGridRequest(new URL(request.url()))) {
-      requestedOlderPhotos = true
-    }
-  })
   await page.goto(gridUrl)
   await expectDecodedPhoto(page.getByRole("main"), "사진 morning")
   const trail = page.getByRole("button", {
@@ -226,10 +266,9 @@ test("사진 목록을 아래로 스크롤하면 이전 사진을 이어서 볼 
 
   await page.mouse.move(640, 160)
   await expect(trail).toHaveCount(0)
-  expect(requestedOlderPhotos).toBe(false)
   await page.mouse.wheel(0, 600)
 
-  await expect(trail).toBeVisible()
+  await expectDecodedPhoto(trail, "사진 trail")
   await expect(
     page.getByText("더 이상 사진이 없습니다.", {
       exact: true,
@@ -280,43 +319,145 @@ test("마지막 사진에서 다음 페이지를 불러오지 못하면 재시�
   await expect(error).toBeHidden()
 })
 
-test("사진 추가 로딩 중 글 보기로 바꾸면 이전 요청을 취소한다", async ({
+test("사진을 더 불러오는 중 글 보기로 전환해도 글을 계속 읽을 수 있다", async ({
   page,
 }) => {
-  await page.route(isOlderGridRequest, () => {})
-  const nextPageRequest = page.waitForRequest((request) => isOlderGridRequest(new URL(request.url())))
+  const pending = Promise.withResolvers<Route>()
+  await page.route(isOlderGridRequest, pending.resolve)
   await page.goto(gridUrl)
-  const pendingRequest = await nextPageRequest
-  const cancelledRequest = page.waitForEvent("requestfailed", {
-    predicate: (request) => request === pendingRequest,
-    timeout: 5000,
-  })
+  const delayedRoute = await pending.promise
+  const delayedResponse = delayedRoute.request().response()
 
   const essayButton = page.getByRole("button", {
     name: "글로 보기",
     exact: true,
   })
   await essayButton.click()
-
-  await cancelledRequest
   await expect(page).toHaveURL("/moments")
   await expect(essayButton).toHaveAttribute("aria-pressed", "true")
-  await expect(
-    page.getByRole("button", {
-      name: "숲길 사진 1장",
-      exact: true,
-    })
-  ).toBeVisible()
-  await expect(
-    page.getByRole("button", {
-      name: "사진 trail 크게 보기",
-      exact: true,
-    })
-  ).toHaveCount(0)
+  const trail = page.getByRole("button", {
+    name: "숲길 사진 1장",
+    exact: true,
+  })
+  await expect(trail).toBeVisible()
+  await delayedRoute.continue().catch((error: unknown) => {
+    if (!delayedRoute.request().failure()) {
+      throw error
+    }
+  })
+  const response = await delayedResponse
+  await response?.finished()
+  await trail.click()
+  await expect(page).toHaveURL("/moments?moment=20240102-120000&photo=20240102-120000%2Ftrail.png")
+  await expectDecodedPhoto(page.getByRole("dialog"), "사진 trail")
 })
+
+test.describe("모바일 사진 탐색", () => {
+  test.use({
+    viewport: {
+      width: 390,
+      height: 844,
+    },
+    isMobile: true,
+    hasTouch: true,
+  })
+
+  test("사진을 터치해 열고 밀어서 다음 사진을 본 뒤 목록으로 돌아간다", async ({
+    page,
+    browserName,
+  }) => {
+    await page.goto(gridUrl)
+    await page
+      .getByRole("button", {
+        name: "사진 wave 크게 보기",
+        exact: true,
+      })
+      .tap()
+
+    const dialog = page.getByRole("dialog")
+    await expectDecodedPhoto(dialog, "사진 wave", waveWidth)
+    const image = dialog.getByRole("img", {
+      name: "사진 wave",
+      exact: true,
+    })
+    await swipeLeft(image, browserName)
+
+    await expect(page).toHaveURL(gridSunsetUrl)
+    await expectDecodedPhoto(dialog, "사진 sunset", sunsetWidth)
+    await dialog
+      .getByRole("button", {
+        name: "닫기",
+        exact: true,
+      })
+      .tap()
+    await expect(dialog).toBeHidden()
+    await expect(page).toHaveURL(gridUrl)
+    await expect(
+      page.getByRole("button", {
+        name: "사진 sunset 크게 보기",
+        exact: true,
+      })
+    ).toBeInViewport()
+  })
+})
+
+async function swipeLeft(image: Locator, browserName: PlaywrightWorkerOptions["browserName"]) {
+  const box = await image.boundingBox()
+
+  if (!box) {
+    throw new Error("사진 영역을 찾을 수 없습니다")
+  }
+
+  const y = box.y + box.height / 2
+
+  if (browserName === "chromium") {
+    const page = image.page()
+    const session = await page.context().newCDPSession(page)
+
+    try {
+      await session.send("Input.synthesizeScrollGesture", {
+        x: box.x + box.width * 0.75,
+        y,
+        xDistance: -box.width / 2,
+        gestureSourceType: "touch",
+        preventFling: true,
+      })
+    } finally {
+      await session.detach()
+    }
+
+    return
+  }
+
+  const pointer = {
+    pointerType: "touch",
+    pointerId: 1,
+    isPrimary: true,
+    clientY: y,
+  }
+  await image.dispatchEvent("pointerdown", {
+    ...pointer,
+    clientX: box.x + box.width * 0.75,
+    buttons: 1,
+  })
+  await image.dispatchEvent("pointermove", {
+    ...pointer,
+    clientX: box.x + box.width * 0.5,
+    buttons: 1,
+  })
+  await image.dispatchEvent("pointerup", {
+    ...pointer,
+    clientX: box.x + box.width * 0.25,
+    buttons: 0,
+  })
+}
 
 function isOlderGridRequest(url: URL) {
   return url.pathname === "/api/moments/grid" && url.searchParams.get("cursor") === "older"
+}
+
+function isAnchoredGridRequest(url: URL) {
+  return url.pathname === "/api/moments/grid" && url.searchParams.has("moment")
 }
 
 async function expectDecodedPhoto(region: Locator, name: string, naturalWidth?: number) {
@@ -325,6 +466,29 @@ async function expectDecodedPhoto(region: Locator, name: string, naturalWidth?: 
     exact: true,
   })
   await expect(photo).toBeVisible()
+  await expect
+    .poll(() =>
+      photo.evaluate((node) => {
+        if (
+          !node.checkVisibility({
+            opacityProperty: true,
+          })
+        ) {
+          return false
+        }
+
+        if (node.closest('[role="dialog"]')) {
+          for (let element: Element | null = node; element; element = element.parentElement) {
+            if (Number(getComputedStyle(element).opacity) !== 1) {
+              return false
+            }
+          }
+        }
+
+        return true
+      })
+    )
+    .toBe(true)
   const decodedWidth = expect.poll(() =>
     photo.evaluate((node) => (node instanceof HTMLImageElement && node.complete ? node.naturalWidth : 0))
   )

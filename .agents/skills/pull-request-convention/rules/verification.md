@@ -2,18 +2,17 @@
 
 Accurate evidence helps reviewers judge what was checked and what remains uncertain.
 
-Describe the observed behavior and how it was checked. Include important failures or risks when relevant and screenshots when helpful. Never invent evidence. These rules apply whether or not a repository template is present.
+Write each check as `- **Topic.** Action and observed result.` Include material failures and limitations in the same item as the check they affect. Include commands or screenshots when they help assess the result. Omit routine CI output unless it explains a failure or supports a specific claim. Never invent evidence.
 
-The following outputs are hypothetical examples, not results from this repository.
+List applicable items in this order and omit the rest.
 
-**Incorrect (the log does not explain the behavior checked)**
+1. Checks in the order of changes in the summary.
+2. **Automated tests.** for broader suite results when useful, without repeating counts.
+3. **Not tested.** for unverified scope and the reason it was not tested.
+4. **Cross-browser testing.** Report results across browsers together. Describe differences in coverage, such as simulated input, when they affect the claim. This item is always last when applicable.
 
-```text
-Tests: 42 passed.
-```
+Keep all verification details in the list without trailing prose.
 
-**Correct (the observed outcome and check are clear)**
+For performance changes, report before and after measurements under comparable conditions when available. Describe the metric and test conditions. If a comparison is unavailable, state what was measured and identify the limitation.
 
-```markdown
-Selected the third image, opened its detail view, and returned to the gallery. The third image remained selected.
-```
+The [description example](pull-request-description.md) shows a concrete action and its observed result.
