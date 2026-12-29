@@ -387,8 +387,10 @@ test.describe("모바일 사진 탐색", () => {
 
     const session = await context.newCDPSession(page)
     const y = box.y + box.height / 2
+    const swipeEndSeconds = Date.now() / 1000
     await session.send("Input.dispatchTouchEvent", {
       type: "touchStart",
+      timestamp: swipeEndSeconds - 0.2,
       touchPoints: [
         {
           x: box.x + box.width * 0.75,
@@ -398,6 +400,7 @@ test.describe("모바일 사진 탐색", () => {
     })
     await session.send("Input.dispatchTouchEvent", {
       type: "touchMove",
+      timestamp: swipeEndSeconds - 0.1,
       touchPoints: [
         {
           x: box.x + box.width * 0.25,
@@ -407,6 +410,7 @@ test.describe("모바일 사진 탐색", () => {
     })
     await session.send("Input.dispatchTouchEvent", {
       type: "touchEnd",
+      timestamp: swipeEndSeconds,
       touchPoints: [],
     })
     await session.detach()
