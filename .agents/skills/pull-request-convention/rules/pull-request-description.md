@@ -7,7 +7,7 @@ Use the repository's pull request template when present. Otherwise, use these re
 - **What** describes the change.
 - **Why** explains the problem or motivation.
 - **How** summarizes the approach and relevant decisions.
-- **Verification** records commands and checks performed with their results.
+- **Verification** describes the observed behavior and how it was checked.
 
 Add these sections when relevant.
 
@@ -43,8 +43,5 @@ Store the selected image in the navigation state.
 
 ## Verification
 
-- `pnpm test:run` — passed, 42 tests.
-- `pnpm test:e2e` — not run because browser dependencies were unavailable.
-- No new tests were added because existing gallery navigation tests cover the changed behavior.
-- Remaining risk — browser navigation has not been verified end to end.
+Selected the third image, opened its detail view, and returned to the gallery. The third image remained selected.
 ```

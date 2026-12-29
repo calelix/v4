@@ -15,7 +15,7 @@ Draft and review using read-only operations. Perform remote changes only when au
 
 - [Pull request title](rules/pull-request-title.md) covers the English title format and permitted types.
 - [Pull request description](rules/pull-request-description.md) uses the repository template when present. Otherwise, include What, Why, How, and Verification.
-- [Verification](rules/verification.md) covers evidence, failures, omissions, and risks.
+- [Verification](rules/verification.md) covers observed outcomes, evidence, and material risks.
 
 ## Inspect the change
 

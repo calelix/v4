@@ -14,7 +14,7 @@ Summarize the approach and relevant decisions.
 
 ## Verification
 
-List the checks performed and their results. Include failures, checks not performed, and remaining risks when applicable.
+Describe the observed behavior and how it was checked. Include relevant failures, material gaps, and remaining risks. Add steps or commands when useful for reproduction.
 
 ## Related Issues
 
