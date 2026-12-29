@@ -2,20 +2,8 @@
 
 Accurate evidence helps reviewers judge what was checked and what remains uncertain.
 
-Describe the observed behavior and how it was checked. Include the commands and results needed to assess the change without repeating logs. Report important failures or risks and include screenshots when helpful. Never invent evidence. These rules apply whether or not a repository template is present.
+Describe how the change was checked and what happened. Include commands or screenshots when they help assess the result. Report material failures and limitations, including simulated input when it affects the claim. Omit routine CI output unless it explains a failure or supports a specific claim. Never invent evidence. These rules apply whether or not a repository template is present.
 
 For performance changes, report before and after measurements under comparable conditions when available. Describe the metric and test conditions. If a comparison is unavailable, state what was measured and identify the limitation.
 
-The following outputs are hypothetical examples, not results from this repository.
-
-**Incorrect (the log does not explain the behavior checked)**
-
-```text
-Tests: 42 passed.
-```
-
-**Correct (the observed outcome and check are clear)**
-
-```markdown
-Selected the third image, opened its detail view, and returned to the gallery. The third image remained selected.
-```
+The [description example](pull-request-description.md) shows a concrete action and its observed result.

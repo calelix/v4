@@ -26,7 +26,7 @@ git diff <base>...<head>
 git log <base>..<head>
 ```
 
-Account for the complete change, including earlier commits on the branch. If the refs or changes are unavailable, state what could not be checked and limit claims to available evidence.
+Inspect the complete change, including earlier commits on the branch. Summarize its effects for reviewers. Flag unrelated work for review. If the refs or changes are unavailable, state what could not be checked and limit claims to available evidence.
 
 For a local draft before committing, inspect the relevant staged, unstaged, and untracked changes as well as existing branch commits. Identify the draft as provisional and distinguish local changes from the actual pull request diff.
 

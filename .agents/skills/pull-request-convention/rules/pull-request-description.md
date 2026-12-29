@@ -2,7 +2,9 @@
 
 Reviewers need the final outcome and its motivation to assess the change.
 
-Lead with the problem and the resulting behavior. Keep each paragraph or list item focused on one topic. Include implementation details and tradeoffs when they help review the change. Omit work history and commit recaps.
+Lead with the problem and the resulting behavior. Give enough context for someone unfamiliar with the work to understand it. Link a relevant issue or discussion when it helps explain the change.
+
+Keep each paragraph or list item focused on one topic. Include secondary changes, implementation details, and tradeoffs when they affect review, such as compatibility, workflows, or risks. Omit work history and commit recaps.
 
 Use the repository's pull request template when present. Otherwise, use these required sections.
 
@@ -16,9 +18,9 @@ The following example is hypothetical.
 ```markdown
 ## Summary
 
-Returning from an image now keeps the selected image in view. Previously, the gallery returned to the first image.
+The gallery now keeps the last viewed photo on screen when the viewer closes. Previously, the gallery returned to the first image.
 
 ## How did you test this change?
 
-Selected the third image, opened its detail view, and returned to the gallery. The third image remained selected.
+Opened the third photo and closed the viewer. The third photo remained visible in the gallery.
 ```
