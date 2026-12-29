@@ -48,3 +48,4 @@ next-env.d.ts
 # Cloudflare
 .wrangler/
 cloudflare/moments/worker-configuration.d.ts
+cloudflare/diary/worker-configuration.d.ts

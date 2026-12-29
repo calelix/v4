@@ -1,0 +1,65 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "env": {
+    "development": {
+      "name": "calelix-diary-dev",
+      "vars": {
+        "ENVIRONMENT": "development",
+      },
+      "r2_buckets": [
+        {
+          "binding": "BUCKET",
+          "bucket_name": "calelix-diary-dev",
+        },
+      ],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "calelix-diary-dev",
+          "database_id": "05694017-db24-4b88-965c-38b4c970b6c4",
+        },
+      ],
+      "queues": {
+        "consumers": [
+          {
+            "queue": "calelix-diary-changes-dev",
+            "max_batch_size": 10,
+            "max_batch_timeout": 2,
+            "max_concurrency": 1,
+          },
+        ],
+      },
+    },
+    "production": {
+      "name": "calelix-diary",
+      "vars": {
+        "ENVIRONMENT": "production",
+      },
+      "r2_buckets": [
+        {
+          "binding": "BUCKET",
+          "bucket_name": "calelix-diary",
+        },
+      ],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "calelix-diary",
+          "database_id": "fc35764d-9cf5-4c01-9671-fd0eb9b16c87",
+        },
+      ],
+      "queues": {
+        "consumers": [
+          {
+            "queue": "calelix-diary-changes",
+            "max_batch_size": 10,
+            "max_batch_timeout": 2,
+            "max_concurrency": 1,
+          },
+        ],
+      },
+    },
+  },
+}
