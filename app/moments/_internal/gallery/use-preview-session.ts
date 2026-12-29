@@ -78,7 +78,7 @@ export function usePreviewSession() {
       }
     }
 
-    const show = (photos: Photo[], owner: HTMLButtonElement, delay: number) => {
+    const show = (photos: Photo[], owner: HTMLButtonElement, delay: number, onReveal: () => void) => {
       hide()
 
       const dismissal = new AbortController()
@@ -94,6 +94,7 @@ export function usePreviewSession() {
         const position = owner.isConnected ? locatePreview(owner) : null
 
         if (position) {
+          onReveal()
           setPreview({
             revision: ++revision,
             photos,

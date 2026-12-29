@@ -4,6 +4,7 @@ import type {
 import type {
   FeedPage,
   FeedSnapshot,
+  Photo,
 } from "../photos"
 import type {
   Direction,
@@ -12,6 +13,11 @@ import type {
 const photoOffsets = {
   newer: -1,
   older: 1,
+}
+
+interface Neighbor {
+  selection: Selection
+  photo: Photo
 }
 
 export function findViewerNavigation(
@@ -39,14 +45,17 @@ export function findViewerNavigation(
     return {}
   }
 
-  const destination = (direction: Direction): Selection | "loadMore" | undefined => {
+  const destination = (direction: Direction): Neighbor | "loadMore" | undefined => {
     if (view === "essay") {
       const neighbor = item.photos[photoIndex + photoOffsets[direction]]
 
       return (
         neighbor && {
-          key: item.key,
-          photo: neighbor.key,
+          selection: {
+            key: item.key,
+            photo: neighbor.key,
+          },
+          photo: neighbor,
         }
       )
     }
@@ -70,8 +79,11 @@ export function gridNeighbor(items: FeedPage["items"], index: number, direction:
 
   if (item && photo) {
     return {
-      key: item.key,
-      photo: photo.key,
+      selection: {
+        key: item.key,
+        photo: photo.key,
+      },
+      photo,
     }
   }
 }

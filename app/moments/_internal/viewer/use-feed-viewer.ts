@@ -32,6 +32,9 @@ import {
 import {
   usePhotoButtonFocus,
 } from "./use-photo-button-focus"
+import {
+  usePreloadNeighbors,
+} from "./use-preload-neighbors"
 
 interface ViewerState {
   selection?: Selection
@@ -71,6 +74,9 @@ export function useFeedViewer({
   }))
   const [pageLoad, setPageLoad] = useState<PageLoad>()
   const pendingLoad = useRef<PageLoad | null>(null)
+  const navigation = findViewerNavigation(feed, viewer.selection)
+  usePreloadNeighbors(navigation)
+
   const isLoading = pageLoad?.status === "loading"
   const isError = pageLoad?.status === "error"
   const {
@@ -224,7 +230,7 @@ export function useFeedViewer({
     }
 
     if (destination !== "loadMore") {
-      changeSelection(currentFeed.view, destination)
+      changeSelection(currentFeed.view, destination.selection)
 
       return
     }
@@ -259,7 +265,7 @@ export function useFeedViewer({
       const next = index >= 0 ? gridNeighbor(items, index, direction) : undefined
 
       if (next) {
-        changeSelection(currentFeed.view, next)
+        changeSelection(currentFeed.view, next.selection)
       }
     } finally {
       if (pendingLoad.current === pending) {
@@ -280,7 +286,7 @@ export function useFeedViewer({
     photo,
     newer,
     older,
-  } = findViewerNavigation(feed, viewer.selection)
+  } = navigation
 
   const previousPhoto = () => {
     move("newer").catch(console.error)
