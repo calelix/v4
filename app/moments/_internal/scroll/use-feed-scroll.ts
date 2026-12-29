@@ -5,20 +5,21 @@ import {
   useRef,
 } from "react"
 
+import {
+  useScrollToTop,
+} from "@/hooks/use-scroll-to-top"
+
 import type {
   FeedPage,
 } from "../photos"
 
-import {
-  useScrollToTop,
-} from "./use-scroll-to-top"
 import {
   headerBottom,
   overlappingYearHeading,
   useStickyFeedHeader,
 } from "./use-sticky-feed-header"
 
-export { jumpToTop } from "./use-scroll-to-top"
+export { jumpToTop } from "@/hooks/use-scroll-to-top"
 
 export interface Anchor {
   key: string

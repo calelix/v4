@@ -21,8 +21,8 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:e2e": "playwright test",
-    "format": "prettier --write \"**/*.{ts,tsx,css}\" && eslint --fix --fix-type layout \"**/*.{ts,tsx}\"",
-    "format:check": "pnpm lint && prettier --check \"**/*.{ts,tsx,css}\"",
+    "format": "prettier --write \"**/*.{ts,tsx,css}\" \"cloudflare/**/wrangler.jsonc\" && eslint --fix --fix-type layout \"**/*.{ts,tsx}\"",
+    "format:check": "pnpm lint && prettier --check \"**/*.{ts,tsx,css}\" \"cloudflare/**/wrangler.jsonc\"",
     "typecheck": "next typegen && tsc --noEmit -p tsconfig.typecheck.json"
   },
   "dependencies": {

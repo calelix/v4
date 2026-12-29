@@ -38,7 +38,7 @@ export async function getFeed(view: MomentView, params: URLSearchParams) {
   }
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch the moments feed from the Worker (HTTP ${response.status})`)
+    throw new Error(`Failed to fetch the moments feed from the Worker (HTTP ${response.status}).`)
   }
 
   const storedPage: FeedResult<StoredFeedItem> = await response.json()

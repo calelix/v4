@@ -1,3 +1,5 @@
+export type { RequestState } from "@/components/request-status"
+
 export interface Photo {
   key: string
   src: string
@@ -5,7 +7,6 @@ export interface Photo {
 }
 
 export type MomentView = "essay" | "grid"
-export type RequestState = "loading" | "error"
 
 export interface MomentPart {
   text: string

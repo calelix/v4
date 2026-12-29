@@ -228,7 +228,7 @@ test("사진 보기 전환에 실패하면 다시 시도해 사진을 볼 수 �
   ).fulfill({
     status: 503,
     json: {
-      error: "Unable to load feed",
+      error: "Unable to load feed.",
     },
   })
 
@@ -285,7 +285,7 @@ test("마지막 사진에서 다음 페이지를 불러오지 못하면 재시�
       route.fulfill({
         status: 503,
         json: {
-          error: "Unable to load feed",
+          error: "Unable to load feed.",
         },
       }),
     {

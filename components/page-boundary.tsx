@@ -3,22 +3,15 @@ import {
 } from "react"
 
 import {
+  type RequestState,
   RequestStatus,
-} from "../request-status"
-import type {
-  MomentView,
-  RequestState,
-} from "../photos"
-
-import {
-  feedErrorMessage,
-} from "./feed-error-message"
+} from "./request-status"
 
 interface PageBoundaryProps {
   enabled: boolean
   paused?: boolean
   status?: RequestState
-  view: MomentView
+  errorMessage: string
   onLoad: () => void
 }
 
@@ -26,7 +19,7 @@ export function PageBoundary({
   enabled,
   paused,
   status,
-  view,
+  errorMessage,
   onLoad,
 }: PageBoundaryProps) {
   const canObserve = !paused && !status
@@ -68,7 +61,7 @@ export function PageBoundary({
       ref={canObserve ? observeBoundary : undefined}
       className="grid min-h-11 place-items-center text-sm text-muted-foreground"
     >
-      <RequestStatus status={status} errorMessage={feedErrorMessage(view)} onRetry={onLoad} />
+      <RequestStatus status={status} errorMessage={errorMessage} onRetry={onLoad} />
     </div>
   )
 }

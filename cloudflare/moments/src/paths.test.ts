@@ -35,7 +35,7 @@ describe("isMomentKey", () => {
 
   it.each(["invalid", 1])("retains possible strings after rejecting %j", (key: string | number) => {
     if (isMomentKey(key)) {
-      throw new Error("Expected invalid moment key")
+      throw new Error("Expected invalid moment key.")
     }
     expectTypeOf(key).toEqualTypeOf<string | number>()
   })
@@ -94,7 +94,7 @@ describe("isPhotoKey", () => {
 
   it.each(["invalid", 1])("retains possible strings after rejecting %j", (key: string | number) => {
     if (isPhotoKey(key)) {
-      throw new Error("Expected invalid photo key")
+      throw new Error("Expected invalid photo key.")
     }
     expectTypeOf(key).toEqualTypeOf<string | number>()
   })

@@ -8,6 +8,9 @@ import {
 } from "@remixicon/react"
 
 import {
+  RequestStatus,
+} from "@/components/request-status"
+import {
   Button,
 } from "@/components/ui/button"
 import {
@@ -21,9 +24,6 @@ import type {
   Photo,
   RequestState,
 } from "../photos"
-import {
-  RequestStatus,
-} from "../request-status"
 
 import {
   ViewerCanvas,

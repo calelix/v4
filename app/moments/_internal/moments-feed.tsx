@@ -5,6 +5,12 @@ import {
 } from "@remixicon/react"
 
 import {
+  PageBoundary,
+} from "@/components/page-boundary"
+import {
+  RequestError,
+} from "@/components/request-status"
+import {
   Button,
 } from "@/components/ui/button"
 import {
@@ -21,9 +27,6 @@ import {
   feedErrorMessage,
 } from "./feed/feed-error-message"
 import {
-  PageBoundary,
-} from "./feed/page-boundary"
-import {
   useMomentsFeed,
 } from "./feed/use-moments-feed"
 import type {
@@ -36,9 +39,6 @@ import type {
   FeedPage,
   MomentView,
 } from "./photos"
-import {
-  RequestError,
-} from "./request-status"
 
 export interface MomentsFeedProps {
   initialView: MomentView
@@ -106,7 +106,7 @@ export function MomentsFeed(props: MomentsFeedProps) {
       <PageBoundary
         enabled={Boolean(page?.newerCursor) && !viewer.selection}
         paused={loading}
-        view={view}
+        errorMessage={feedErrorMessage(view)}
         status={pageLoads.newer}
         onLoad={loadNewer}
       />
@@ -120,7 +120,7 @@ export function MomentsFeed(props: MomentsFeedProps) {
       <PageBoundary
         enabled={Boolean(page?.olderCursor) && !viewer.selection}
         paused={loading}
-        view={view}
+        errorMessage={feedErrorMessage(view)}
         status={pageLoads.older}
         onLoad={loadOlder}
       />

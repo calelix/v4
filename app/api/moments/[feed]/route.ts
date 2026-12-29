@@ -21,7 +21,7 @@ export async function GET(
   if (!parsed) {
     return feedResponse(
       {
-        error: "Feed not found",
+        error: "Feed not found.",
       },
       404
     )
@@ -35,14 +35,14 @@ export async function GET(
 
     return feedResponse(
       data ?? {
-        error: "Feed request rejected",
+        error: "Feed request rejected.",
       },
       status
     )
   } catch {
     return feedResponse(
       {
-        error: "Unable to load feed",
+        error: "Unable to load feed.",
       },
       503
     )

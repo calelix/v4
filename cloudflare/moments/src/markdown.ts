@@ -37,7 +37,7 @@ function parseFrontmatter(source: string) {
   const frontmatterMatch = frontmatterPattern.exec(source)
 
   if (!frontmatterMatch) {
-    throw new Error("Missing frontmatter")
+    throw new Error("Missing frontmatter.")
   }
 
   const frontmatter: unknown = parse(frontmatterMatch[1], {
@@ -51,7 +51,7 @@ function parseFrontmatter(source: string) {
     "publishedAt" in frontmatter
 
   if (!hasOnlyPublishedAt) {
-    throw new Error("Expected publishedAt as the only frontmatter field")
+    throw new Error("Expected publishedAt as the only frontmatter field.")
   }
 
   const publishedAt = parsePublishedAt(frontmatter.publishedAt)
@@ -69,7 +69,7 @@ function parsePublishedAt(date: unknown) {
   const hasValidPublishedAtFormat = typeof date === "string" && publishedAtPattern.test(date)
 
   if (!hasValidPublishedAtFormat) {
-    throw new Error("date must include time and timezone")
+    throw new Error("date must include time and timezone.")
   }
 
   const datePart = date.slice(0, 10)
@@ -92,13 +92,13 @@ function parsePublishedAt(date: unknown) {
     isHour24 ||
     !isSupportedInstant
   ) {
-    throw new Error("Invalid publishedAt")
+    throw new Error("Invalid publishedAt.")
   }
 
   const isFutureDate = timestamp > Date.now()
 
   if (isFutureDate) {
-    throw new Error("publishedAt cannot be in the future")
+    throw new Error("publishedAt cannot be in the future.")
   }
 
   return instant.toISOString()
@@ -115,7 +115,7 @@ function parseBody(body: string) {
   const isSingleParagraph = children.length === 1 && paragraph.type === "paragraph"
 
   if (!isSingleParagraph) {
-    throw new Error("Expected a single paragraph")
+    throw new Error("Expected a single paragraph.")
   }
 
   const files = new Set<string>()
@@ -138,7 +138,7 @@ function parseBody(body: string) {
       const isDuplicateFilename = files.has(filename)
 
       if (isDuplicateFilename) {
-        throw new Error(`Duplicate photo reference: ${filename}`)
+        throw new Error(`Duplicate photo reference: ${filename}.`)
       }
 
       files.add(filename)
@@ -150,7 +150,7 @@ function parseBody(body: string) {
   const hasPhotoReferences = files.size > 0
 
   if (!hasPhotoReferences) {
-    throw new Error("Expected at least one photo reference")
+    throw new Error("Expected at least one photo reference.")
   }
 
   return {
@@ -170,7 +170,7 @@ function parsePhotoReference(node: Paragraph["children"][number]) {
   const isUntitledLink = node.type === "link" && !node.title
 
   if (!isUntitledLink || !node.children.every(isTextNode)) {
-    throw new Error("Only text and photo links are supported")
+    throw new Error("Only text and photo links are supported.")
   }
 
   const text = node.children.map((child) => child.value).join("")
@@ -179,7 +179,7 @@ function parsePhotoReference(node: Paragraph["children"][number]) {
   const hasValidPhotoReference = Boolean(text.trim()) && filenames.every(isPhotoFilename)
 
   if (!hasValidPhotoReference) {
-    throw new Error("Invalid photo reference")
+    throw new Error("Invalid photo reference.")
   }
 
   return {

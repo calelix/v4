@@ -129,7 +129,7 @@ async function verifyImage(item: FeedItem | undefined, view: string, config: Ret
 }
 
 main().catch((error: unknown) => {
-  const message = error instanceof Error ? error.message : "알 수 없는 오류"
+  const message = error instanceof Error ? error.message : "알 수 없는 오류."
   console.error("Moments Worker 검증 실패. " + message)
   process.exitCode = 1
 })

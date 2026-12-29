@@ -23,7 +23,7 @@ const MAX_SYNC_ATTEMPTS = 3
 
 export async function syncRecord(env: Bindings, id: string): Promise<ValidationIssue[]> {
   if (!isMomentKey(id)) {
-    throw new Error("Invalid Moments record ID")
+    throw new Error("Invalid Moments record ID.")
   }
 
   for (let attempt = 0; attempt < MAX_SYNC_ATTEMPTS; attempt++) {
@@ -40,7 +40,7 @@ export async function syncRecord(env: Bindings, id: string): Promise<ValidationI
     }
   }
 
-  throw new Error(`R2 objects changed repeatedly while syncing ${id}`)
+  throw new Error(`R2 objects changed repeatedly while syncing ${id}.`)
 }
 
 async function syncOnce(

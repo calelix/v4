@@ -27,9 +27,10 @@ export default defineConfig({
   },
   webServer: {
     command:
-      "pnpm build && node --import ./e2e/fixtures/moments-worker.ts ./node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100",
+      "pnpm build && node --import ./e2e/fixtures/moments-worker.ts --import ./e2e/fixtures/diary-worker.ts ./node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100",
     env: {
       E2E_FIXTURES: "1",
+      DIARY_API_URL: "https://diary.test",
       MOMENTS_API_URL: "https://moments.test",
       MOMENTS_API_TOKEN: "",
       NEXT_DIST_DIR: ".next-e2e",

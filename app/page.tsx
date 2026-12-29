@@ -122,6 +122,17 @@ export default function Page() {
             </h2>
             <p className="mt-1">일상에서의 사진을 게시하고 있습니다.</p>
           </div>
+          <div className="min-w-0 grow basis-39 wrap-anywhere break-keep">
+            <h2 className="scroll-mt-6 font-emphasis text-lg font-semibold">
+              <Link
+                href="/diary"
+                className="inline-flex min-h-8 min-w-11 items-center rounded-sm site-link pointer-coarse:min-h-11"
+              >
+                일기장
+              </Link>
+            </h2>
+            <p className="mt-1">그날의 생각을 한 줄씩 기록하고 있습니다.</p>
+          </div>
         </nav>
         <div className="ms-auto mt-auto pb-8 sm:pb-12 lg:pb-16">
           <Link

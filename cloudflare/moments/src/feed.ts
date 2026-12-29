@@ -42,7 +42,7 @@ export async function readFeed(db: D1Database, url: URL): Promise<Response> {
   const kind = feedKindForPath(url.pathname)
 
   if (!kind) {
-    return respondError(404, "Feed not found")
+    return respondError(404, "Feed not found.")
   }
 
   const token = url.searchParams.get("cursor")
@@ -72,20 +72,20 @@ export async function readFeed(db: D1Database, url: URL): Promise<Response> {
     hasConflictingGridAnchor
 
   if (isInvalidFeedRequest) {
-    return respondError(400, "Invalid feed request")
+    return respondError(400, "Invalid feed request.")
   }
 
   const cursor = hasCursor ? parseCursor(token, kind) : null
 
   if (hasCursor && !cursor) {
-    return respondError(400, "Invalid cursor")
+    return respondError(400, "Invalid cursor.")
   }
 
   try {
     const anchor = hasAnchor ? await findAnchor(db, kind, moment, photo) : null
 
     if (hasAnchor && !anchor) {
-      return respondError(404, "Feed anchor not found")
+      return respondError(404, "Feed anchor not found.")
     }
 
     const pageSize = kind === "grid" ? 24 : 20
@@ -105,9 +105,9 @@ export async function readFeed(db: D1Database, url: URL): Promise<Response> {
       olderCursor: last && hasOlder ? toCursor(kind, "older", last) : null,
     })
   } catch (error) {
-    console.error("Moments feed query failed", error)
+    console.error("Moments feed query failed.", error)
 
-    return respondError(503, "Feed unavailable")
+    return respondError(503, "Feed unavailable.")
   }
 }
 

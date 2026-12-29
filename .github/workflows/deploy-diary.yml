@@ -1,0 +1,111 @@
+name: Deploy Diary Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cloudflare/diary/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/deploy-diary.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: diary-worker-deploy
+  cancel-in-progress: false
+
+env:
+  WRANGLER_HIDE_BANNER: "true"
+
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: diary-development
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26.15.0"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check Wrangler config formatting
+        run: pnpm exec prettier --check cloudflare/diary/wrangler.jsonc
+      - name: Check Worker types
+        run: |
+          pnpm exec wrangler types --config cloudflare/diary/wrangler.jsonc cloudflare/diary/worker-configuration.d.ts
+          pnpm exec tsc -p cloudflare/diary/tsconfig.json
+      - run: pnpm lint cloudflare/diary
+      - name: Test Worker
+        run: pnpm test:run cloudflare/diary
+      - name: Validate Worker bundles
+        run: |
+          bash cloudflare/diary/scripts/deploy.sh development --dry-run
+          bash cloudflare/diary/scripts/deploy.sh production --dry-run
+      - name: Check deployment settings
+        run: |
+          for name in CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN DIARY_API_URL DIARY_API_TOKEN; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::$name is required."
+              exit 1
+            fi
+          done
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          DIARY_API_URL: ${{ vars.DIARY_API_URL }}
+          DIARY_API_TOKEN: ${{ secrets.DIARY_API_TOKEN }}
+      - name: Deploy development Worker
+        run: bash cloudflare/diary/scripts/deploy.sh development
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Verify development Worker
+        run: node cloudflare/diary/scripts/smoke.ts development
+        env:
+          DIARY_API_URL: ${{ vars.DIARY_API_URL }}
+          DIARY_API_TOKEN: ${{ secrets.DIARY_API_TOKEN }}
+
+  production:
+    needs: development
+    if: vars.DIARY_PRODUCTION_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: diary-production
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26.15.0"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check deployment settings
+        run: |
+          for name in CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN DIARY_API_URL; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::$name is required."
+              exit 1
+            fi
+          done
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          DIARY_API_URL: ${{ vars.DIARY_API_URL }}
+      - name: Deploy production Worker
+        run: bash cloudflare/diary/scripts/deploy.sh production
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Verify production Worker
+        run: node cloudflare/diary/scripts/smoke.ts production
+        env:
+          DIARY_API_URL: ${{ vars.DIARY_API_URL }}

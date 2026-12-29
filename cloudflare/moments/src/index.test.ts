@@ -182,7 +182,7 @@ describe("worker.fetch routing", () => {
     const context = setup()
     const path = feedPath + "?cursor=invalid"
     const payload = {
-      error: "Invalid cursor",
+      error: "Invalid cursor.",
     }
 
     vi.mocked(readFeed).mockResolvedValue(
@@ -247,7 +247,7 @@ describe("worker.fetch images", () => {
     const context = setup()
 
     vi.spyOn(console, "error").mockImplementation(() => {})
-    vi.mocked(visiblePhoto).mockRejectedValue(new Error("Database unavailable"))
+    vi.mocked(visiblePhoto).mockRejectedValue(new Error("Database unavailable."))
 
     const response = await context.request(versionedImage)
 
@@ -285,7 +285,7 @@ describe("worker.fetch images", () => {
     vi.mocked(visiblePhoto).mockResolvedValue({
       etag: version,
     })
-    context.get.mockRejectedValue(new Error("R2 unavailable"))
+    context.get.mockRejectedValue(new Error("R2 unavailable."))
 
     const response = await context.request(versionedImage)
 
@@ -361,7 +361,7 @@ describe("worker.queue", () => {
     vi.spyOn(console, "warn").mockImplementation(() => {})
     vi.mocked(syncRecord).mockImplementation(async (_env, id) => {
       if (id === firstMoment) {
-        throw new Error("R2 unavailable")
+        throw new Error("R2 unavailable.")
       }
 
       return ["missing-image"]

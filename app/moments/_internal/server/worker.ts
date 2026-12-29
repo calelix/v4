@@ -15,7 +15,7 @@ export function requireWorkerSettings() {
   const settings = workerSettings()
 
   if (!settings) {
-    throw new Error("Moments Worker is not configured")
+    throw new Error("Moments Worker is not configured.")
   }
 
   return settings

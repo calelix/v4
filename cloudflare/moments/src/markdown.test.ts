@@ -77,14 +77,14 @@ describe("parseMoment", () => {
 
   it("rejects a timestamp after the current instant", () => {
     expect(() => parseMoment(moment("[photo](a.jpg)", "2025-01-01T00:00:00.001Z"))).toThrow(
-      "publishedAt cannot be in the future"
+      "publishedAt cannot be in the future."
     )
   })
 
   it.each(["", "publishedAt: 2024-01-01", "---\npublishedAt: 2024-01-01\n"])(
     "rejects missing or unclosed frontmatter %j",
     (source) => {
-      expect(() => parseMoment(source)).toThrow("Missing frontmatter")
+      expect(() => parseMoment(source)).toThrow("Missing frontmatter.")
     }
   )
 
@@ -92,7 +92,7 @@ describe("parseMoment", () => {
     "rejects unexpected frontmatter %j",
     (frontmatter) => {
       expect(() => parseMoment(`---\n${frontmatter}\n---\n[photo](a.jpg)`)).toThrow(
-        "Expected publishedAt as the only frontmatter field"
+        "Expected publishedAt as the only frontmatter field."
       )
     }
   )
@@ -100,7 +100,7 @@ describe("parseMoment", () => {
   it.each(["2024-01-01", "2024-01-01T12:00:00", "2024-01-01 12:00:00Z", "42"])(
     "rejects a timestamp without the required time and timezone %j",
     (date) => {
-      expect(() => parseMoment(moment("[photo](a.jpg)", date))).toThrow("date must include time and timezone")
+      expect(() => parseMoment(moment("[photo](a.jpg)", date))).toThrow("date must include time and timezone.")
     }
   )
 
@@ -113,11 +113,11 @@ describe("parseMoment", () => {
     "0000-01-01T00:00:00+01:00",
     "9999-12-31T23:59:59-01:00",
   ])("rejects invalid or normalized timestamps %j", (date) => {
-    expect(() => parseMoment(moment("[photo](a.jpg)", date))).toThrow("Invalid publishedAt")
+    expect(() => parseMoment(moment("[photo](a.jpg)", date))).toThrow("Invalid publishedAt.")
   })
 
   it.each(["", "first\n\n[photo](a.jpg)", "# [photo](a.jpg)"])("requires exactly one paragraph for %j", (body) => {
-    expect(() => parseMoment(moment(body))).toThrow("Expected a single paragraph")
+    expect(() => parseMoment(moment(body))).toThrow("Expected a single paragraph.")
   })
 
   it.each([
@@ -127,18 +127,18 @@ describe("parseMoment", () => {
     "[**photo**](a.jpg)",
     "[broken](a.jpg",
   ])("rejects unsupported or malformed inline syntax %j", (body) => {
-    expect(() => parseMoment(moment(body))).toThrow("Only text and photo links are supported")
+    expect(() => parseMoment(moment(body))).toThrow("Only text and photo links are supported.")
   })
 
   it.each(["[photo](file.txt)", "[photo](folder/a.jpg)", "[ ](a.jpg)"])(
     "rejects invalid photo references %j",
     (body) => {
-      expect(() => parseMoment(moment(body))).toThrow("Invalid photo reference")
+      expect(() => parseMoment(moment(body))).toThrow("Invalid photo reference.")
     }
   )
 
   it("requires at least one photo reference", () => {
-    expect(() => parseMoment(moment("plain text"))).toThrow("Expected at least one photo reference")
+    expect(() => parseMoment(moment("plain text"))).toThrow("Expected at least one photo reference.")
   })
 
   it.each(["[photo](a.jpg,a.jpg)", "[first](a%20b.jpg) [second](a%20b.jpg)", "[first](a.jpg) [second](%61.jpg)"])(
@@ -150,13 +150,13 @@ describe("parseMoment", () => {
 
   it("reports invalid frontmatter before invalid content", () => {
     expect(() => parseMoment("---\nother: value\n---\n# invalid")).toThrow(
-      "Expected publishedAt as the only frontmatter field"
+      "Expected publishedAt as the only frontmatter field."
     )
   })
 
   it("reports a duplicate photo before later unsupported content", () => {
     expect(() => parseMoment(moment("[first](a.jpg) [second](a.jpg) **bold**"))).toThrow(
-      "Duplicate photo reference: a.jpg"
+      "Duplicate photo reference: a.jpg."
     )
   })
 })
