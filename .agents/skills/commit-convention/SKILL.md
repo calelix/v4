@@ -5,8 +5,17 @@ description: Use when asked to split changes into Git commits, write or review c
 
 # Commit conventions
 
+## When to Apply
+
+Use this skill when splitting changes into commits, writing or reviewing commit messages, or creating local commits.
+
 - Use read-only operations when proposing a split, drafting a commit message, or reviewing one.
 - Stage changes and create commits only when asked to create local commits.
+
+## Quick Reference
+
+- Write [commit messages](rules/commit-message.md) with an English subject that identifies the type and change.
+- [Split commits](rules/commit-splitting.md) by objective and keep fixes with their regression tests.
 
 ## Split changes into commits
 
@@ -20,8 +29,12 @@ description: Use when asked to split changes into Git commits, write or review c
 ## Commit messages
 
 - Write all commit messages in English.
-- Write a one-line subject in the form `<type>: <change summary>`.
-  - Identify what changed and how. Choose the type that matches the main purpose of the change.
+- Write a one-line subject using this format. Identify what changed and how. Choose the type that matches the main purpose of the change.
+
+  ```text
+  <type>: <change summary>
+  ```
+
 - If you cannot inspect the changes, check only the message language, format, and whether the type is allowed.
 
 ### Types
@@ -43,16 +56,20 @@ description: Use when asked to split changes into Git commits, write or review c
 ### Scope and candidate
 
 - **Scope**
-  - Run `git status` to identify any Git operation in progress, such as a merge, rebase, or cherry-pick. Hold the commit if completing that operation is outside the request.
+  - Check the Git status to identify any operation in progress, such as a merge, rebase, or cherry-pick. Hold the commit if completing that operation is outside the request.
   - Read the relevant staged and unstaged diffs and the contents of any untracked files in scope.
   - Select only the requested changes, even within a single file. Preserve out-of-scope content and its staging state.
   - Hold the commit if you cannot determine the scope or isolate the changes safely.
 - **Candidate**
-  - A plain `git commit` records the entire index. When you specify only paths, Git records the working tree contents of those tracked paths.
-  - Compare the full diff that the chosen method will record with the requested scope. If `git status` shows a path that belongs in the candidate diff and the diff omits it, find out why. Hold the commit if you cannot determine what it would record.
+  - A plain commit records the entire index. When you specify only paths, Git records the working tree contents of those tracked paths.
+  - Compare the full diff that the chosen method will record with the requested scope. If Git status shows a path that belongs in the candidate diff and the diff omits it, find out why. Hold the commit if you cannot determine what it would record.
   - For every commit method, check in advance which changes will remain staged after the commit.
     - If you specify paths, check that out-of-scope changes already staged in those same paths will remain staged.
-    - If you use a separate index, run `git diff --cached <candidate-tree>` against the original index to see what will remain staged after the commit.
+    - If you use a separate index, compare the candidate tree against the original index to see what will remain staged after the commit.
+
+      ```text
+      git diff --cached <candidate-tree>
+      ```
 
 ### Verification
 
