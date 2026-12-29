@@ -5,6 +5,14 @@
   "tabWidth": 2,
   "trailingComma": "es5",
   "printWidth": 120,
+  "overrides": [
+    {
+      "files": "cloudflare/**/wrangler.jsonc",
+      "options": {
+        "printWidth": 1
+      }
+    }
+  ],
   "plugins": ["prettier-plugin-tailwindcss", "./prettier/index.mjs"],
   "tailwindStylesheet": "app/_internal/globals.css",
   "tailwindFunctions": ["cn", "cva"]
