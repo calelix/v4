@@ -28,12 +28,16 @@ import type {
 import {
   ViewerCanvas,
 } from "./viewer-canvas"
+import type {
+  findViewerNavigation,
+} from "./photo-neighbors"
 import {
   ViewerNavigation,
 } from "./viewer-navigation"
 
 interface PhotoViewerProps {
   photo?: Photo
+  navigation: ReturnType<typeof findViewerNavigation>
   label?: string
   status?: RequestState
   finalFocus?: () => HTMLElement | true
@@ -45,6 +49,7 @@ interface PhotoViewerProps {
 
 export function PhotoViewer({
   photo,
+  navigation,
   label,
   status,
   finalFocus,
@@ -101,7 +106,13 @@ export function PhotoViewer({
             >
               <RiCloseLine aria-hidden="true" className="size-6" />
             </DialogClose>
-            <ViewerCanvas photo={photo} onPrevious={onPrevious} onNext={onNext} onClose={onClose} />
+            <ViewerCanvas
+              photo={photo}
+              navigation={navigation}
+              onPrevious={onPrevious}
+              onNext={onNext}
+              onClose={onClose}
+            />
             <div className="grid shrink-0 justify-items-center gap-3 pt-2 text-center text-sm">
               <ViewerNavigation onPrevious={onPrevious} onNext={onNext} />
               <RequestStatus status={status} errorMessage="사진을 불러오지 못했습니다." onRetry={onRetry} />
