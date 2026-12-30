@@ -115,6 +115,7 @@ export default function Page() {
             <h2 className="scroll-mt-6 font-emphasis text-lg font-semibold">
               <Link
                 href="/moments"
+                prefetch={true}
                 className="inline-flex min-h-8 min-w-11 items-center rounded-sm site-link pointer-coarse:min-h-11"
               >
                 사진첩
@@ -126,6 +127,7 @@ export default function Page() {
             <h2 className="scroll-mt-6 font-emphasis text-lg font-semibold">
               <Link
                 href="/diary"
+                prefetch={true}
                 className="inline-flex min-h-8 min-w-11 items-center rounded-sm site-link pointer-coarse:min-h-11"
               >
                 일기장
