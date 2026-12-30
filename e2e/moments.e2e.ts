@@ -108,6 +108,128 @@ test("글에서 사진을 열어 방향키로 넘기고 닫으면 강조 구절�
   await expect(winterSea).toBeFocused()
 })
 
+test("선택한 사진을 불러온 뒤에 다음 사진을 미리 불러온다", async ({
+  page,
+}) => {
+  const waveUrl = "https://moments.test/moments/20250203-120000/wave.png?v=wave"
+  const sunsetUrl = "https://moments.test/moments/20250203-120000/sunset.png?v=sunset"
+  let releaseWave: () => void = () => {}
+  const waveBlocked = new Promise<void>((resolve) => {
+    releaseWave = resolve
+  })
+  const events: string[] = []
+  page.on("request", (request) => {
+    if (request.url() === waveUrl) {
+      events.push("wave-request")
+    }
+    if (request.url() === sunsetUrl) {
+      events.push("sunset-request")
+    }
+  })
+  page.on("requestfinished", (request) => {
+    if (request.url() === waveUrl) {
+      events.push("wave-finished")
+    }
+  })
+  await page.route(waveUrl, async (route) => {
+    await waveBlocked
+    await route.fallback()
+  })
+
+  try {
+    await page.goto(essayWaveUrl, {
+      waitUntil: "domcontentloaded",
+    })
+    await expect(page.getByRole("dialog")).toBeVisible()
+    await expect.poll(() => events.includes("wave-request")).toBe(true)
+    releaseWave()
+    await expectDecodedPhoto(page.getByRole("dialog"), "사진 wave", waveWidth)
+    await expect.poll(() => events.includes("sunset-request")).toBe(true)
+    expect(events.indexOf("wave-finished")).toBeGreaterThanOrEqual(0)
+    expect(events.indexOf("wave-finished")).toBeLessThan(events.indexOf("sunset-request"))
+    await page
+      .getByRole("button", {
+        name: "다음 사진",
+        exact: true,
+      })
+      .click()
+    await expectDecodedPhoto(page.getByRole("dialog"), "사진 sunset", sunsetWidth)
+  } finally {
+    releaseWave()
+  }
+})
+
+test("사진을 닫으면 진행 중인 이웃 사진 요청을 취소한다", async ({
+  page,
+}) => {
+  const sunsetUrl = "https://moments.test/moments/20250203-120000/sunset.png?v=sunset"
+  let releaseSunset: () => void = () => {}
+  const sunsetBlocked = new Promise<void>((resolve) => {
+    releaseSunset = resolve
+  })
+  await page.route(sunsetUrl, async (route) => {
+    await sunsetBlocked
+    await route.fallback()
+  })
+  const requestStarted = page.waitForRequest(sunsetUrl)
+  const requestFailed = page.waitForEvent("requestfailed", (request) => request.url() === sunsetUrl)
+
+  try {
+    await page.goto(essayWaveUrl, {
+      waitUntil: "domcontentloaded",
+    })
+    const dialog = page.getByRole("dialog")
+    await expectDecodedPhoto(dialog, "사진 wave", waveWidth)
+    await requestStarted
+    await dialog
+      .getByRole("button", {
+        name: "닫기",
+        exact: true,
+      })
+      .click()
+    await expect(dialog).toBeHidden()
+    const request = await requestFailed
+    expect(request.failure()?.errorText).toBe("net::ERR_ABORTED")
+  } finally {
+    releaseSunset()
+  }
+})
+
+test("미리 불러오는 사진을 선택하면 로딩이 끝난 뒤 표시한다", async ({
+  page,
+}) => {
+  const sunsetUrl = "https://moments.test/moments/20250203-120000/sunset.png?v=sunset"
+  let releaseSunset: () => void = () => {}
+  const sunsetBlocked = new Promise<void>((resolve) => {
+    releaseSunset = resolve
+  })
+  await page.route(sunsetUrl, async (route) => {
+    await sunsetBlocked
+    await route.fallback()
+  })
+  const requestStarted = page.waitForRequest(sunsetUrl)
+
+  try {
+    await page.goto(essayWaveUrl, {
+      waitUntil: "domcontentloaded",
+    })
+    const dialog = page.getByRole("dialog")
+    await expectDecodedPhoto(dialog, "사진 wave", waveWidth)
+    await requestStarted
+    await dialog
+      .getByRole("button", {
+        name: "다음 사진",
+        exact: true,
+      })
+      .click()
+    await expect(page).toHaveURL(essaySunsetUrl)
+    releaseSunset()
+    await expectDecodedPhoto(dialog, "사진 sunset", sunsetWidth)
+  } finally {
+    releaseSunset()
+  }
+})
+
 test("공유 주소로 들어가면 해당 사진이 열리고 닫으면 사진 목록이 표시된다", async ({
   page,
 }) => {

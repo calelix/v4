@@ -21,9 +21,16 @@ import {
 import {
   useViewerImageLayers,
 } from "./use-image-layers"
+import {
+  usePreloadNeighbors,
+} from "./use-preload-neighbors"
+import type {
+  findViewerNavigation,
+} from "./photo-neighbors"
 
 interface ViewerCanvasProps {
   photo: Photo
+  navigation: ReturnType<typeof findViewerNavigation>
   onPrevious?: () => void
   onNext?: () => void
   onClose: () => void
@@ -31,6 +38,7 @@ interface ViewerCanvasProps {
 
 export function ViewerCanvas({
   photo,
+  navigation,
   onPrevious,
   onNext,
   onClose,
@@ -41,6 +49,10 @@ export function ViewerCanvas({
     retryImage,
     recordImageResult,
   } = useViewerImageLayers(photo)
+  usePreloadNeighbors(
+    navigation,
+    visibleSrc === photo.src && !layers.find((layer) => layer.photo.src === photo.src)?.hasFailed
+  )
   const canvasHandlers = useCanvasInteraction({
     onPrevious,
     onNext,

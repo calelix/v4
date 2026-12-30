@@ -32,9 +32,6 @@ import {
 import {
   usePhotoButtonFocus,
 } from "./use-photo-button-focus"
-import {
-  usePreloadNeighbors,
-} from "./use-preload-neighbors"
 
 interface ViewerState {
   selection?: Selection
@@ -75,7 +72,6 @@ export function useFeedViewer({
   const [pageLoad, setPageLoad] = useState<PageLoad>()
   const pendingLoad = useRef<PageLoad | null>(null)
   const navigation = findViewerNavigation(feed, viewer.selection)
-  usePreloadNeighbors(navigation)
 
   const isLoading = pageLoad?.status === "loading"
   const isError = pageLoad?.status === "error"
@@ -297,6 +293,7 @@ export function useFeedViewer({
 
   return {
     selection: viewer.selection,
+    navigation,
     photo,
     status: pageLoad?.status,
     onPrevious: !isLoading && newer ? previousPhoto : undefined,

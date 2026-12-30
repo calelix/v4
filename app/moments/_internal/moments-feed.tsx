@@ -134,6 +134,7 @@ export function MomentsFeed(props: MomentsFeedProps) {
       )}
       <PhotoViewer
         photo={viewer.photo}
+        navigation={viewer.navigation}
         finalFocus={viewer.finalFocus}
         onPrevious={viewer.onPrevious}
         onNext={viewer.onNext}
