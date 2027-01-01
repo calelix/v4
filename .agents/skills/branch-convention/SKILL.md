@@ -17,9 +17,9 @@ Use this skill when naming, creating, renaming, or reviewing a branch or worktre
   <type>/<change-summary>
   ```
 
-- Set the [Orca worktree display name](rules/worktree-naming.md) to the actual branch name, including the slash.
+- Set the [worktree display name](rules/worktree-naming.md) to the actual branch name, including the slash.
 
-After creation or renaming, verify the actual branch name against these rules. If an Orca worktree exists, also verify its display name.
+After creation or renaming, verify the actual branch name against these rules. If a worktree exists and supports a display name, verify that it matches the actual branch name.
 
 ## Types
 

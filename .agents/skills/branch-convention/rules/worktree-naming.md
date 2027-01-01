@@ -1,6 +1,6 @@
 # Worktree naming
 
-Matching the Orca worktree display name to the branch makes the workspace easy to identify.
+Matching the worktree display name to the branch makes the workspace easy to identify.
 
 The following examples show a branch and its worktree display name.
 
